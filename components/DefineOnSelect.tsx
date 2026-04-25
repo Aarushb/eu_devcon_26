@@ -141,23 +141,25 @@ export function DefineOnSelect() {
       ) : null}
 
       {active ? (
-        <div
-          role="dialog"
-          aria-modal="true"
-          aria-labelledby="define-title"
-          className="fixed inset-0 z-[60] flex items-center justify-center p-4 bg-black/60"
-          onMouseDown={(e) => {
-            // Click on backdrop (not the panel) closes.
-            if (e.target === e.currentTarget) closeModal();
-          }}
-        >
-          <div className="panel max-w-lg w-full bg-white">
-            <div className="flex items-start justify-between gap-4 mb-3">
+        <>
+          {/* Transparent click-catcher to dismiss when clicking outside the drawer */}
+          <div
+            className="fixed inset-0 z-[55]"
+            onMouseDown={closeModal}
+            aria-hidden
+          />
+          <aside
+            role="dialog"
+            aria-labelledby="define-title"
+            className="fixed top-0 right-0 bottom-0 z-[60] w-full sm:w-[420px] bg-[var(--surface)] border-l-4 border-[var(--primary)] overflow-y-auto"
+            onMouseDown={(e) => e.stopPropagation()}
+          >
+            <header className="flex items-start justify-between gap-4 px-6 pt-6 pb-4 border-b border-[var(--border)]">
               <div>
                 <p className="text-xs font-mono uppercase tracking-[0.16em] text-[var(--muted-text)] m-0 mb-1">
                   Plain-English explanation
                 </p>
-                <h2 id="define-title" className="!text-xl !mt-0 !mb-0">
+                <h2 id="define-title" className="!text-2xl !mt-0 !mb-0">
                   {active.text}
                 </h2>
               </div>
@@ -169,43 +171,48 @@ export function DefineOnSelect() {
               >
                 ×
               </button>
-            </div>
+            </header>
 
-            <div className="bg-[var(--surface-muted)] border border-[var(--border)] aspect-square w-full grid place-items-center overflow-hidden">
-              {imageUrl ? (
-                /* eslint-disable-next-line @next/next/no-img-element */
-                <img
-                  src={imageUrl}
-                  alt={`Illustration for ${active.text}`}
-                  className="w-full h-full object-contain"
-                />
-              ) : imageErr ? (
-                <p className="text-xs text-[var(--muted-text)] p-4 text-center m-0">
-                  Couldn&apos;t draw a picture. {imageErr}
-                </p>
-              ) : (
-                <span className="flex items-center gap-2 text-sm text-[var(--muted-text)]">
-                  <Spinner />
-                  Drawing a picture…
-                </span>
-              )}
-            </div>
+            <div className="px-6 py-5 space-y-5">
+              <div className="bg-[var(--surface-muted)] border border-[var(--border)] aspect-square w-full grid place-items-center overflow-hidden">
+                {imageUrl ? (
+                  /* eslint-disable-next-line @next/next/no-img-element */
+                  <img
+                    src={imageUrl}
+                    alt={`Illustration for ${active.text}`}
+                    className="w-full h-full object-contain"
+                  />
+                ) : imageErr ? (
+                  <p className="text-xs text-[var(--muted-text)] p-4 text-center m-0">
+                    Couldn&apos;t draw a picture. {imageErr}
+                  </p>
+                ) : (
+                  <span className="flex items-center gap-2 text-sm text-[var(--muted-text)]">
+                    <Spinner />
+                    Drawing a picture…
+                  </span>
+                )}
+              </div>
 
-            <div className="mt-4 min-h-[3.5rem]">
-              {definition ? (
-                <p className="m-0 text-base leading-relaxed">{definition}</p>
-              ) : definitionErr ? (
-                <p className="m-0 text-sm text-[var(--error)]">
-                  Couldn&apos;t explain. {definitionErr}
-                </p>
-              ) : (
-                <p className="m-0 text-sm text-[var(--muted-text)] flex items-center gap-2">
-                  <Spinner /> Writing a simple explanation…
-                </p>
-              )}
+              <section>
+                <h3 className="!text-xs !mt-0 !mb-2 font-bold uppercase tracking-wide text-[var(--muted-text)]">
+                  Meaning
+                </h3>
+                {definition ? (
+                  <p className="m-0 text-base leading-relaxed">{definition}</p>
+                ) : definitionErr ? (
+                  <p className="m-0 text-sm text-[var(--error)]">
+                    Couldn&apos;t explain. {definitionErr}
+                  </p>
+                ) : (
+                  <p className="m-0 text-sm text-[var(--muted-text)] flex items-center gap-2">
+                    <Spinner /> Writing a simple explanation…
+                  </p>
+                )}
+              </section>
             </div>
-          </div>
-        </div>
+          </aside>
+        </>
       ) : null}
     </>
   );
