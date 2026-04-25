@@ -1,95 +1,73 @@
-import { S3Client, PutObjectCommand, GetObjectCommand } from "@aws-sdk/client-s3";
 import {
-  TranscribeClient,
-  StartTranscriptionJobCommand,
-  GetTranscriptionJobCommand,
-  type MediaFormat,
-} from "@aws-sdk/client-transcribe";
+  TranscribeStreamingClient,
+  StartStreamTranscriptionCommand,
+} from "@aws-sdk/client-transcribe-streaming";
 
 const REGION = process.env.AWS_REGION ?? "us-west-2";
-const BUCKET = process.env.AWS_TRANSCRIBE_BUCKET ?? "";
-const PREFIX = (process.env.AWS_TRANSCRIBE_PREFIX ?? "").replace(/^\/+|\/+$/g, "");
+const SAMPLE_RATE = 16_000;
 
-const s3 = new S3Client({ region: REGION });
-const transcribe = new TranscribeClient({ region: REGION });
+const streaming = new TranscribeStreamingClient({ region: REGION });
 
-const MIME_TO_FORMAT: Record<string, MediaFormat> = {
-  "audio/webm": "webm",
-  "audio/ogg": "ogg",
-  "audio/mp4": "mp4",
-  "audio/mpeg": "mp3",
-  "audio/wav": "wav",
-  "audio/x-wav": "wav",
-  "audio/flac": "flac",
-};
-
-function pickFormat(mime: string): MediaFormat {
-  const base = mime.split(";")[0].trim().toLowerCase();
-  return MIME_TO_FORMAT[base] ?? "webm";
+// Streaming transcribe wants raw PCM. The recorder produces a 16-bit PCM WAV
+// at 16kHz mono — strip the 44-byte RIFF header so we hand it bare PCM.
+function stripWavHeader(audio: ArrayBuffer): Uint8Array {
+  const view = new Uint8Array(audio);
+  if (view.length >= 12 && view[0] === 0x52 && view[1] === 0x49 && view[2] === 0x46 && view[3] === 0x46) {
+    // 'RIFF' header — assume our recorder's standard 44-byte header layout.
+    return view.subarray(44);
+  }
+  return view;
 }
 
-function key(suffix: string): string {
-  return PREFIX ? `${PREFIX}/${suffix}` : suffix;
+function* chunkPcm(pcm: Uint8Array, chunkBytes = 8 * 1024): Generator<Uint8Array> {
+  for (let i = 0; i < pcm.length; i += chunkBytes) {
+    yield pcm.subarray(i, Math.min(i + chunkBytes, pcm.length));
+  }
 }
 
 export async function transcribeAudio(args: {
   audio: ArrayBuffer;
   mime: string;
 }): Promise<{ transcript: string }> {
-  const jobId = `gr-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
-  const format = pickFormat(args.mime);
-  const objectKey = key(`uploads/${jobId}.${format}`);
   console.log("[transcribe] received", {
-    jobId,
     mime: args.mime,
-    format,
     bytes: args.audio.byteLength,
   });
   if (args.audio.byteLength < 500) {
     console.warn("[transcribe] audio body is tiny — likely empty recording");
+    return { transcript: "" };
   }
 
-  await s3.send(
-    new PutObjectCommand({
-      Bucket: BUCKET,
-      Key: objectKey,
-      Body: new Uint8Array(args.audio),
-      ContentType: args.mime,
-    }),
-  );
+  const pcm = stripWavHeader(args.audio);
+  const chunks = Array.from(chunkPcm(pcm));
 
-  const outputKey = key(`transcripts/${jobId}.json`);
-  await transcribe.send(
-    new StartTranscriptionJobCommand({
-      TranscriptionJobName: jobId,
-      LanguageCode: "en-US",
-      MediaFormat: format,
-      Media: { MediaFileUri: `s3://${BUCKET}/${objectKey}` },
-      OutputBucketName: BUCKET,
-      OutputKey: outputKey,
-    }),
-  );
-
-  // Poll up to ~90s.
-  const start = Date.now();
-  while (Date.now() - start < 90_000) {
-    const status = await transcribe.send(
-      new GetTranscriptionJobCommand({ TranscriptionJobName: jobId }),
-    );
-    const state = status.TranscriptionJob?.TranscriptionJobStatus;
-    if (state === "COMPLETED") break;
-    if (state === "FAILED") {
-      throw new Error(status.TranscriptionJob?.FailureReason ?? "Transcribe job failed");
+  async function* audioStream() {
+    for (const chunk of chunks) {
+      yield { AudioEvent: { AudioChunk: chunk } };
     }
-    await new Promise((r) => setTimeout(r, 400));
   }
 
-  const obj = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: outputKey }));
-  const body = await obj.Body?.transformToString();
-  if (!body) throw new Error("Empty transcript");
-  const parsed = JSON.parse(body) as {
-    results?: { transcripts?: { transcript: string }[] };
-  };
-  const transcript = parsed.results?.transcripts?.[0]?.transcript ?? "";
-  return { transcript };
+  const command = new StartStreamTranscriptionCommand({
+    LanguageCode: "en-US",
+    MediaSampleRateHertz: SAMPLE_RATE,
+    MediaEncoding: "pcm",
+    AudioStream: audioStream(),
+  });
+
+  const response = await streaming.send(command);
+  if (!response.TranscriptResultStream) {
+    throw new Error("Transcribe stream returned no result stream");
+  }
+
+  const fragments: string[] = [];
+  for await (const event of response.TranscriptResultStream) {
+    const results = event.TranscriptEvent?.Transcript?.Results ?? [];
+    for (const r of results) {
+      if (r.IsPartial) continue;
+      const alt = r.Alternatives?.[0]?.Transcript ?? "";
+      if (alt) fragments.push(alt);
+    }
+  }
+
+  return { transcript: fragments.join(" ").trim() };
 }
