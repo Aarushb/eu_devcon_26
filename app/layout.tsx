@@ -3,6 +3,7 @@ import { Lato, Geist_Mono } from "next/font/google";
 import Image from "next/image";
 import Link from "next/link";
 import "./globals.css";
+import { DefineOnSelect } from "@/components/DefineOnSelect";
 
 const lato = Lato({
   variable: "--font-lato",
@@ -76,6 +77,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
         <main id="main" className="flex-1 mx-auto w-full max-w-6xl px-4 py-8">
           {children}
         </main>
+
+        <DefineOnSelect />
 
         {/* Two-tier footer in Canada.ca style */}
         <footer className="no-print mt-12">
