@@ -231,7 +231,13 @@ export function WitnessScenario({
     setPhase("briefing");
   }
 
-  const showVideo = phase === "clip" || phase === "question" || phase === "review";
+  const showVideo =
+    phase === "narration" ||
+    phase === "clip" ||
+    phase === "question" ||
+    phase === "review" ||
+    phase === "fillblank" ||
+    phase === "fillblank-review";
 
   return (
     <div className="space-y-6">
@@ -265,42 +271,13 @@ export function WitnessScenario({
         </article>
       ) : null}
 
-      {phase === "narration" && stage ? (
-        <article className="panel space-y-4" aria-live="polite">
-          <div className="flex items-baseline justify-between flex-wrap gap-2">
-            <h2 className="!text-lg !mt-0 !mb-0">
-              {stageIdx === 0 ? "Scenario narration" : `Stage ${stageIdx + 1}`}
-            </h2>
-            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--muted-text)]">
-              Stage {stageIdx + 1} of {STAGES.length}
-            </span>
-          </div>
-          <audio
-            ref={narrationRef}
-            controls
-            preload="auto"
-            src={`/static/audio/${stage.narration.audio}`}
-            className="w-full"
-            aria-label={`Stage ${stageIdx + 1} narration`}
-            onEnded={() => setPhase("clip")}
-          />
-          <p className="text-sm text-[var(--foreground)] whitespace-pre-line m-0">
-            {stage.narration.text}
-          </p>
-          <div className="flex flex-wrap gap-2">
-            <button type="button" onClick={skipNarration} className="btn-default">
-              Skip narration
-            </button>
-          </div>
-        </article>
-      ) : null}
-
       {showVideo && stage ? (
         <div className="relative bg-black border border-[var(--border)] rounded-sm overflow-hidden">
           <video
             key={stage.video}
             ref={videoRef}
             playsInline
+            preload="auto"
             controls={phase === "clip"}
             src={`/static/video/${stage.video}`}
             className="block w-full aspect-video"
@@ -309,6 +286,103 @@ export function WitnessScenario({
               if (phase === "clip") setPhase("question");
             }}
           />
+
+          {phase === "narration" ? (
+            <div
+              className="absolute inset-0 flex items-end bg-gradient-to-t from-black/95 via-black/75 to-black/0 text-white"
+              aria-live="polite"
+            >
+              <div className="w-full p-5 sm:p-6 space-y-4">
+                <p className="text-sm sm:text-base text-white whitespace-pre-line m-0 leading-relaxed">
+                  {stage.narration.text}
+                </p>
+                <audio
+                  ref={narrationRef}
+                  preload="auto"
+                  src={`/static/audio/${stage.narration.audio}`}
+                  aria-label={`Stage ${stageIdx + 1} narration`}
+                  onEnded={() => setPhase("clip")}
+                />
+                <div className="flex flex-wrap gap-2">
+                  <button
+                    type="button"
+                    onClick={skipNarration}
+                    className="btn-primary !bg-white !text-[var(--primary)] !border-white"
+                  >
+                    Skip narration
+                  </button>
+                </div>
+              </div>
+            </div>
+          ) : null}
+
+          {(phase === "fillblank" || phase === "fillblank-review") && stage.followUp ? (
+            <div
+              className="absolute inset-0 flex items-end bg-gradient-to-t from-black/95 via-black/75 to-black/0 text-white"
+              aria-live="polite"
+            >
+              <div className="w-full p-5 sm:p-6 space-y-4">
+                <h2 className="!text-lg sm:!text-xl !mt-0 !mb-0 !text-white font-bold">
+                  Fill in the blank
+                </h2>
+                <p className="m-0 text-base flex items-center flex-wrap gap-x-2 gap-y-2">
+                  <span>{stage.followUp.prefix}</span>
+                  <input
+                    type="text"
+                    value={blankInput}
+                    onChange={(e) => setBlankInput(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && phase === "fillblank") submitBlank();
+                    }}
+                    disabled={phase === "fillblank-review"}
+                    className="form-control inline-block w-32 !py-1 !text-[var(--foreground)]"
+                    placeholder="answer"
+                    aria-label="Answer"
+                    autoFocus
+                  />
+                  <span>{stage.followUp.suffix}.</span>
+                </p>
+
+                {phase === "fillblank-review" ? (
+                  <div
+                    className={`bg-white text-[var(--foreground)] border-l-[6px] p-3 ${
+                      blankRight ? "border-[var(--success)]" : "border-[var(--warn)]"
+                    }`}
+                  >
+                    <p className="font-bold m-0">
+                      {blankRight ? "Correct" : "Not quite"}
+                    </p>
+                    <p className="text-sm m-0 mt-1">
+                      {blankRight
+                        ? stage.followUp.explanation
+                        : `The answer is ${stage.followUp.accepts[0]}. ${stage.followUp.explanation}`}
+                    </p>
+                  </div>
+                ) : null}
+
+                <div className="flex flex-wrap gap-2">
+                  {phase === "fillblank" ? (
+                    <button
+                      type="button"
+                      onClick={submitBlank}
+                      disabled={!blankInput.trim()}
+                      className="btn-primary !bg-white !text-[var(--primary)] !border-white disabled:opacity-50"
+                    >
+                      Submit
+                    </button>
+                  ) : (
+                    <button
+                      type="button"
+                      onClick={advance}
+                      className="btn-primary !bg-white !text-[var(--primary)] !border-white"
+                    >
+                      {isLastStage ? "See summary" : "Next stage"}
+                    </button>
+                  )}
+                </div>
+              </div>
+            </div>
+          ) : null}
 
           {(phase === "question" || phase === "review") ? (
             <div
@@ -406,66 +480,6 @@ export function WitnessScenario({
             </div>
           ) : null}
         </div>
-      ) : null}
-
-      {(phase === "fillblank" || phase === "fillblank-review") && stage?.followUp ? (
-        <article className="panel space-y-4" aria-live="polite">
-          <div className="flex items-baseline justify-between flex-wrap gap-2">
-            <h2 className="!text-lg !mt-0 !mb-0">Fill in the blank</h2>
-            <span className="text-xs font-mono uppercase tracking-[0.14em] text-[var(--muted-text)]">
-              Stage {stageIdx + 1} follow-up
-            </span>
-          </div>
-          <p className="m-0 text-base flex items-center flex-wrap gap-x-2 gap-y-2">
-            <span>{stage.followUp.prefix}</span>
-            <input
-              type="text"
-              value={blankInput}
-              onChange={(e) => setBlankInput(e.target.value)}
-              onKeyDown={(e) => {
-                if (e.key === "Enter" && phase === "fillblank") submitBlank();
-              }}
-              disabled={phase === "fillblank-review"}
-              className="form-control inline-block w-32 !py-1"
-              placeholder="answer"
-              aria-label="Answer"
-              autoFocus
-            />
-            <span>{stage.followUp.suffix}.</span>
-          </p>
-
-          {phase === "fillblank-review" ? (
-            <div
-              className={`alert ${blankRight ? "alert-success" : "alert-warning"}`}
-            >
-              <strong className="alert-title">
-                {blankRight ? "Correct" : "Not quite"}
-              </strong>
-              <p className="text-sm m-0">
-                {blankRight
-                  ? stage.followUp.explanation
-                  : `The answer is ${stage.followUp.accepts[0]}. ${stage.followUp.explanation}`}
-              </p>
-            </div>
-          ) : null}
-
-          <div className="flex flex-wrap gap-2">
-            {phase === "fillblank" ? (
-              <button
-                type="button"
-                onClick={submitBlank}
-                disabled={!blankInput.trim()}
-                className="btn-primary disabled:opacity-50"
-              >
-                Submit
-              </button>
-            ) : (
-              <button type="button" onClick={advance} className="btn-primary">
-                {isLastStage ? "See summary" : "Next stage"}
-              </button>
-            )}
-          </div>
-        </article>
       ) : null}
 
       {phase === "complete" ? (
