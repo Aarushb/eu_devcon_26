@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { scenarios } from "@/lib/db/schema";
 import { ReportEditor } from "./ReportEditor";
+import { BreadcrumbHome } from "@/components/BreadcrumbHome";
 
 export const dynamic = "force-dynamic";
 
@@ -23,7 +23,7 @@ export default async function ReportPage() {
       <nav aria-label="Breadcrumb" className="breadcrumb">
         <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
           <li>
-            <Link href="/">Home</Link>
+            <BreadcrumbHome />
           </li>
           <li aria-hidden>›</li>
           <li aria-current="page" className="text-[var(--foreground)]">
@@ -41,12 +41,10 @@ export default async function ReportPage() {
         </p>
       </header>
 
-      <section className="panel">
-        <h2 className="!text-base !mt-0 !mb-2">Incident facts</h2>
-        {factsBlock ? (
-          <pre className="whitespace-pre-wrap text-sm text-[var(--foreground)] font-sans m-0">
-            {factsBlock}
-          </pre>
+      <section className="panel" aria-label="Incident facts">
+        <h2 className="!text-base !mt-0 !mb-3">Incident facts</h2>
+        {Object.keys(facts).length > 0 ? (
+          <FactsGrid facts={facts} />
         ) : (
           <p className="text-sm text-[var(--muted-text)] m-0">
             [Placeholder — seed the witness scenario to populate facts]
@@ -56,5 +54,32 @@ export default async function ReportPage() {
 
       <ReportEditor facts={factsBlock} scenarioId={scenario?.id ?? null} />
     </div>
+  );
+}
+
+function FactsGrid({ facts }: { facts: Record<string, string> }) {
+  const HIGHLIGHTED = new Set(["time", "date", "location", "witness", "subject_description"]);
+  return (
+    <dl className="grid sm:grid-cols-2 gap-x-4 gap-y-3 m-0">
+      {Object.entries(facts).map(([k, v]) => {
+        const isKey = HIGHLIGHTED.has(k);
+        return (
+          <div key={k}>
+            <dt className="text-xs font-bold uppercase tracking-wide text-[var(--muted-text)] capitalize">
+              {k.replace(/_/g, " ")}
+            </dt>
+            <dd
+              className={`m-0 ${
+                isKey
+                  ? "text-base font-bold text-[var(--primary)]"
+                  : "text-sm text-[var(--foreground)]"
+              }`}
+            >
+              {v}
+            </dd>
+          </div>
+        );
+      })}
+    </dl>
   );
 }

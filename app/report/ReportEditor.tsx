@@ -88,7 +88,7 @@ export function ReportEditor({
         >
           <span>{wordCount} words</span>
           <span aria-hidden>·</span>
-          <span>Aim for 150–400 words</span>
+          <span>400 words max</span>
           <span aria-hidden>·</span>
           <span>{savedAt ? `Auto-saved ${savedAt.toLocaleTimeString()}` : "Auto-save active"}</span>
         </div>

@@ -6,6 +6,7 @@ import { reportSubmissions } from "@/lib/db/schema";
 import type { ReportFeedback } from "@/lib/bedrock";
 import { RubricBar, AnnotatedReport } from "@/components/AnnotatedFeedback";
 import { PrintButton } from "./PrintButton";
+import { BreadcrumbHome } from "@/components/BreadcrumbHome";
 
 export const dynamic = "force-dynamic";
 
@@ -21,7 +22,7 @@ export default async function SummaryPage({ params }: { params: Promise<{ id: st
       <nav aria-label="Breadcrumb" className="breadcrumb no-print">
         <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
           <li>
-            <Link href="/">Home</Link>
+            <BreadcrumbHome />
           </li>
           <li aria-hidden>›</li>
           <li>
