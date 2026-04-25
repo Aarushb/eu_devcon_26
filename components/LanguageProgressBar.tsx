@@ -1,53 +1,64 @@
 import { MODULE_TITLES, scaffoldModeFor } from "@/lib/modules";
 
+type Mode = "dual-pane" | "tooltip" | "english-only";
+
+const MODE_LABEL: Record<Mode, string> = {
+  "dual-pane": "Dual-pane (English + Hindi)",
+  tooltip: "Tooltip support",
+  "english-only": "English only",
+};
+
+const MODE_FILL: Record<Mode, string> = {
+  "dual-pane": "bg-[var(--primary)]",
+  tooltip: "bg-[#7ea0c4]",
+  "english-only": "bg-[var(--border)]",
+};
+
 export function LanguageProgressBar({ activeModule }: { activeModule?: number }) {
-  const modules = Object.keys(MODULE_TITLES).map((n) => Number.parseInt(n, 10));
+  const moduleNumbers = Object.keys(MODULE_TITLES).map((n) => Number.parseInt(n, 10));
+  const modes: Mode[] = ["dual-pane", "tooltip", "english-only"];
+
   return (
     <section
       aria-label="English Fluency Progress"
-      className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4"
+      className="panel"
     >
-      <div className="flex items-baseline justify-between mb-3">
-        <h2 className="text-sm font-semibold tracking-tight">English Fluency Progress</h2>
-        <span className="text-xs text-slate-500">Hindi support fades as you advance</span>
+      <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+        <h2 className="!text-lg !mb-0">English fluency progress</h2>
+        <span className="text-sm text-[var(--muted-text)]">
+          Hindi support fades as you advance
+        </span>
       </div>
-      <ol className="grid grid-cols-7 gap-1" aria-label="Modules 1 through 7">
-        {modules.map((n) => {
-          const mode = scaffoldModeFor(n);
+      <ol
+        className="flex items-center gap-1 list-none p-0"
+        aria-label={`Modules 1 through ${moduleNumbers.length}`}
+      >
+        {moduleNumbers.map((n, i) => {
+          const mode = scaffoldModeFor(n) as Mode;
           const isActive = activeModule === n;
-          const tone =
-            mode === "dual-pane"
-              ? "bg-amber-200"
-              : mode === "tooltip"
-                ? "bg-sky-200"
-                : "bg-emerald-300";
           return (
-            <li key={n} className="flex flex-col items-center text-[11px]">
-              <span
+            <li key={n} className="flex-1 flex flex-col items-center text-xs">
+              <div
                 aria-hidden
-                className={`block h-2 w-full rounded ${tone} ${
-                  isActive ? "ring-2 ring-[var(--primary)]" : ""
+                className={`h-2 w-full ${MODE_FILL[mode]} ${
+                  isActive ? "ring-2 ring-offset-1 ring-[var(--primary)]" : ""
+                } ${i === 0 ? "rounded-l" : ""} ${
+                  i === moduleNumbers.length - 1 ? "rounded-r" : ""
                 }`}
               />
-              <span className="mt-1 text-slate-700">M{n}</span>
+              <span className="mt-2 font-bold text-[var(--foreground)]">M{n}</span>
             </li>
           );
         })}
       </ol>
-      <div className="mt-3 flex flex-wrap gap-3 text-[11px] text-slate-600">
-        <Legend color="bg-amber-200" label="Dual-pane (EN + HI)" />
-        <Legend color="bg-sky-200" label="Tooltip support" />
-        <Legend color="bg-emerald-300" label="English only" />
-      </div>
+      <ul className="mt-4 flex flex-wrap gap-x-5 gap-y-1 text-sm text-[var(--foreground)] list-none p-0">
+        {modes.map((mode) => (
+          <li key={mode} className="inline-flex items-center gap-2">
+            <span aria-hidden className={`inline-block h-2.5 w-4 rounded-sm ${MODE_FILL[mode]}`} />
+            {MODE_LABEL[mode]}
+          </li>
+        ))}
+      </ul>
     </section>
-  );
-}
-
-function Legend({ color, label }: { color: string; label: string }) {
-  return (
-    <span className="inline-flex items-center gap-1">
-      <span aria-hidden className={`inline-block h-2 w-3 rounded ${color}`} />
-      {label}
-    </span>
   );
 }

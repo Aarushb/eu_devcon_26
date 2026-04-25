@@ -38,23 +38,14 @@ export function QuestionCard({
   }
 
   return (
-    <article
-      className={`rounded-xl border p-5 transition ${
-        submitted
-          ? isCorrect
-            ? "border-emerald-400 bg-emerald-50"
-            : "border-rose-400 bg-rose-50"
-          : "border-[var(--border)] bg-[var(--surface)]"
-      }`}
-      aria-live="polite"
-    >
-      <div className="flex items-baseline gap-2 mb-3">
-        <span className="text-xs font-semibold text-slate-500">Q{index + 1}</span>
-        <span className="text-xs uppercase tracking-wide text-slate-400">
-          {question.type === "tf" ? "True / False" : "Multiple choice"}
+    <article className="panel" aria-live="polite">
+      <div className="flex items-baseline gap-3 mb-3">
+        <span className="font-bold text-[var(--foreground)]">Question {index + 1}</span>
+        <span className="text-sm text-[var(--muted-text)]">
+          {question.type === "tf" ? "True or false" : "Multiple choice"}
         </span>
       </div>
-      <p className="font-medium mb-4 text-base leading-snug">{question.body}</p>
+      <p className="font-bold mb-4 text-base leading-snug">{question.body}</p>
 
       <fieldset disabled={submitted} className="space-y-2">
         <legend className="sr-only">Answer choices</legend>
@@ -63,20 +54,17 @@ export function QuestionCard({
           const isPicked = selected === opt;
           const isAnswer = submitted && opt === question.correctAnswer;
           const isWrongPick = submitted && isPicked && opt !== question.correctAnswer;
+          const baseClass =
+            "flex items-start gap-3 border p-3 cursor-pointer text-base bg-white rounded-sm";
+          const stateClass = isAnswer
+            ? "border-[var(--success)] border-l-[6px]"
+            : isWrongPick
+              ? "border-[var(--error)] border-l-[6px]"
+              : isPicked
+                ? "border-[var(--primary)] border-l-[6px]"
+                : "border-[var(--border)] hover:bg-[var(--surface-muted)]";
           return (
-            <label
-              key={opt}
-              htmlFor={id}
-              className={`flex items-start gap-3 rounded-md border p-3 cursor-pointer text-sm ${
-                isAnswer
-                  ? "border-emerald-500 bg-emerald-100"
-                  : isWrongPick
-                    ? "border-rose-500 bg-rose-100"
-                    : isPicked
-                      ? "border-[var(--primary)] bg-slate-50"
-                      : "border-[var(--border)] bg-white hover:bg-slate-50"
-              }`}
-            >
+            <label key={opt} htmlFor={id} className={`${baseClass} ${stateClass}`}>
               <input
                 type="radio"
                 id={id}
@@ -84,7 +72,7 @@ export function QuestionCard({
                 value={opt}
                 checked={isPicked}
                 onChange={() => setSelected(opt)}
-                className="mt-0.5"
+                className="mt-1"
               />
               <span>{opt}</span>
             </label>
@@ -98,33 +86,29 @@ export function QuestionCard({
             type="button"
             onClick={submit}
             disabled={selected === null}
-            className="rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] px-4 py-2 text-sm font-medium disabled:opacity-50"
+            className="btn-primary disabled:opacity-50"
           >
             Submit answer
           </button>
         </div>
       ) : (
-        <div className="mt-4 space-y-3" aria-live="polite">
-          <p className="text-sm font-semibold">
-            {isCorrect ? "Correct." : `Not quite — the correct answer is "${question.correctAnswer}".`}
-          </p>
-          <p className="text-sm text-slate-700">{question.explanationEn}</p>
+        <div
+          className={`mt-4 alert ${isCorrect ? "alert-success" : "alert-danger"}`}
+          aria-live="polite"
+        >
+          <strong className="alert-title">
+            {isCorrect
+              ? "Correct."
+              : `Not quite — the correct answer is "${question.correctAnswer}".`}
+          </strong>
+          <p className="m-0 text-sm text-[var(--foreground)]">{question.explanationEn}</p>
           {question.languageNote ? (
-            <div
-              role="note"
-              className="rounded-md border border-sky-300 bg-sky-50 p-3 text-sm text-sky-900"
-            >
-              <strong className="block text-xs uppercase tracking-wide text-sky-700">
-                Language coaching
-              </strong>
-              {question.languageNote}
+            <div className="mt-3 alert alert-info" role="note">
+              <strong className="alert-title">Language coaching</strong>
+              <p className="m-0 text-sm">{question.languageNote}</p>
             </div>
           ) : null}
-          <button
-            type="button"
-            onClick={reset}
-            className="rounded-md border border-[var(--border)] bg-white px-3 py-1.5 text-sm hover:bg-slate-50"
-          >
+          <button type="button" onClick={reset} className="btn-default mt-3">
             Try again
           </button>
         </div>

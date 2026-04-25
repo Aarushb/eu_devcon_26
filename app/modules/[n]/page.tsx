@@ -28,15 +28,24 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
 
   return (
     <div className="space-y-6">
-      <nav className="text-xs text-slate-600">
-        <Link href="/" className="hover:underline">Home</Link>
-        <span className="mx-1" aria-hidden>›</span>
-        <span>Module {number}</span>
+      <nav aria-label="Breadcrumb" className="breadcrumb">
+        <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li aria-hidden>›</li>
+          <li>
+            <Link href="/#modules">Training modules</Link>
+          </li>
+          <li aria-hidden>›</li>
+          <li aria-current="page" className="text-[var(--foreground)]">
+            Module {number}
+          </li>
+        </ol>
       </nav>
 
       <header>
-        <p className="text-xs uppercase tracking-widest text-slate-500">Module {number}</p>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{moduleRow.title}</h1>
+        <h1>Module {number}: {moduleRow.title}</h1>
       </header>
 
       <LanguageProgressBar activeModule={number} />
@@ -50,14 +59,17 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
 
       <section aria-labelledby="questions-heading" className="space-y-4">
         <div className="flex items-baseline justify-between">
-          <h2 id="questions-heading" className="text-lg font-semibold">Practice questions</h2>
-          <span className="text-xs text-slate-500">{moduleQuestions.length} total</span>
+          <h2 id="questions-heading">Practice questions</h2>
+          <span className="text-sm text-[var(--muted-text)]">{moduleQuestions.length} total</span>
         </div>
         {moduleQuestions.length === 0 ? (
-          <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm text-amber-900">
-            No questions seeded for this module yet. Drop content into <code>content/seed.json</code> or{" "}
-            <code>content/questions.txt</code> and re-run <code>npm run db:seed</code>.
-          </p>
+          <div className="alert alert-warning">
+            <strong className="alert-title">No questions seeded for this module yet.</strong>
+            <p className="m-0 text-sm">
+              Drop content into <code>content/seed.json</code> or <code>content/questions.txt</code>{" "}
+              and re-run <code>npm run db:seed</code>.
+            </p>
+          </div>
         ) : (
           <ModuleQuestionList
             moduleNumber={number}
@@ -74,17 +86,24 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
         )}
       </section>
 
-      <nav className="flex justify-between pt-4 border-t border-[var(--border)]">
+      <nav
+        aria-label="Module navigation"
+        className="flex justify-between pt-4 border-t border-[var(--border)]"
+      >
         {number > 1 ? (
-          <Link href={`/modules/${number - 1}`} className="text-sm text-[var(--primary)] hover:underline">
+          <Link href={`/modules/${number - 1}`} className="text-sm">
             ← Module {number - 1}
           </Link>
-        ) : <span />}
+        ) : (
+          <span />
+        )}
         {number < 7 ? (
-          <Link href={`/modules/${number + 1}`} className="text-sm text-[var(--primary)] hover:underline">
+          <Link href={`/modules/${number + 1}`} className="text-sm">
             Module {number + 1} →
           </Link>
-        ) : <span />}
+        ) : (
+          <span />
+        )}
       </nav>
     </div>
   );

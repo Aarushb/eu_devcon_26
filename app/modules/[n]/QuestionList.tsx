@@ -35,7 +35,6 @@ export function ModuleQuestionList({
         answered: answered + 1,
         correct: correct + (isCorrect ? 1 : 0),
         completed,
-        // qId included for future analytics; harmless if ignored
         qId,
       }),
     });
@@ -43,7 +42,7 @@ export function ModuleQuestionList({
 
   return (
     <div className="space-y-3">
-      <p className="text-xs text-slate-600" aria-live="polite">
+      <p className="text-sm text-[var(--muted-text)]" aria-live="polite">
         Answered: {answered}/{questions.length} · Correct: {correct}
       </p>
       <ol className="space-y-3 list-none p-0">

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { scenarios, type ScenarioStage } from "@/lib/db/schema";
@@ -14,9 +15,12 @@ export default async function WitnessPage() {
 
   if (!scenario) {
     return (
-      <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm">
-        No witness scenario seeded. Run <code>npm run db:seed</code>.
-      </p>
+      <div className="alert alert-warning">
+        <strong className="alert-title">No witness scenario seeded.</strong>
+        <p className="m-0 text-sm">
+          Run <code>npm run db:seed</code> to populate scenarios.
+        </p>
+      </div>
     );
   }
 
@@ -28,12 +32,23 @@ export default async function WitnessPage() {
 
   return (
     <div className="space-y-6">
+      <nav aria-label="Breadcrumb" className="breadcrumb">
+        <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li aria-hidden>›</li>
+          <li aria-current="page" className="text-[var(--foreground)]">
+            Witness scenario
+          </li>
+        </ol>
+      </nav>
+
       <header>
-        <p className="text-xs uppercase tracking-widest text-[var(--accent)]">Scenario B</p>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{scenario.title}</h1>
-        <p className="mt-2 text-slate-700 max-w-prose">
-          A witness is in front of you. Respond using your voice or by typing. Your answer is graded against
-          ABST criteria. If your response is incomplete, the situation will escalate.
+        <h1>{scenario.title}</h1>
+        <p className="text-base text-[var(--foreground)] max-w-prose">
+          A witness is in front of you. Respond using your voice or by typing. Your answer is graded
+          against ABST criteria. If your response is incomplete, the situation will escalate.
         </p>
       </header>
 

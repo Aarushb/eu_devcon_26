@@ -71,12 +71,12 @@ export function WitnessScenario({
   return (
     <div className="grid lg:grid-cols-[1fr_320px] gap-6 items-start">
       <div className="space-y-5">
-        <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
+        <article className="panel">
           {videoFile ? (
             <video
               controls
               src={`/static/video/${videoFile}`}
-              className="w-full rounded-md mb-3"
+              className="w-full rounded-sm mb-3"
               aria-label="Witness scenario video"
             />
           ) : imageFile ? (
@@ -84,34 +84,38 @@ export function WitnessScenario({
             <img
               src={`/static/images/${imageFile}`}
               alt="Scene where the incident occurred"
-              className="w-full rounded-md mb-3"
+              className="w-full rounded-sm mb-3"
             />
           ) : (
-            <div className="aspect-video w-full rounded-md bg-slate-100 grid place-items-center text-slate-400 text-xs mb-3">
+            <div className="aspect-video w-full bg-[var(--surface-muted)] grid place-items-center text-sm text-[var(--muted-text)] border border-dashed border-[var(--border)] mb-3">
               Scene asset placeholder — drop video/image into <code>/public/static/</code>
             </div>
           )}
-          {scene ? <p className="text-sm text-slate-700">{scene}</p> : null}
+          {scene ? <p className="text-base text-[var(--foreground)] m-0">{scene}</p> : null}
           {openingSpeech ? (
-            <blockquote className="mt-3 rounded-md border-l-4 border-[var(--primary)] bg-slate-50 p-3 text-sm italic text-slate-800">
+            <blockquote className="mt-3 border-l-[6px] border-[var(--primary)] bg-[var(--surface-muted)] p-3 italic text-[var(--foreground)]">
               &ldquo;{openingSpeech}&rdquo;
             </blockquote>
           ) : null}
         </article>
 
         {!done ? (
-          <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5 space-y-3">
-            <div className="flex items-baseline justify-between">
-              <h2 className="font-semibold">Stage {stageIdx + 1} of {stages.length}</h2>
+          <article className="panel space-y-3">
+            <div className="flex items-baseline justify-between flex-wrap gap-2">
+              <h2 className="!text-lg !mt-0 !mb-0">
+                Stage {stageIdx + 1} of {stages.length}
+              </h2>
               {stageIdx > 0 ? (
-                <span className="text-xs text-amber-700">↑ Escalated from previous stage</span>
+                <span className="text-sm font-bold text-[var(--error)]">
+                  Escalated from previous stage
+                </span>
               ) : null}
             </div>
-            <p className="text-sm">{stage.prompt}</p>
+            <p className="text-base">{stage.prompt}</p>
 
             <VoiceRecorder onTranscript={(t) => setResponse(t)} />
 
-            <label htmlFor="witness-response" className="block text-sm font-medium mt-2">
+            <label htmlFor="witness-response" className="form-label mt-2">
               Or type your response
             </label>
             <textarea
@@ -119,14 +123,14 @@ export function WitnessScenario({
               value={response}
               onChange={(e) => setResponse(e.target.value)}
               rows={5}
-              className="w-full rounded-md border border-[var(--border)] p-2 text-sm"
+              className="form-control"
               placeholder="What do you say to the witness, and what do you do first?"
             />
             <button
               type="button"
               onClick={submit}
               disabled={submitting || !response.trim()}
-              className="rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] px-4 py-2 text-sm font-medium disabled:opacity-50"
+              className="btn-primary disabled:opacity-50"
             >
               {submitting ? "Evaluating…" : "Submit response"}
             </button>
@@ -139,30 +143,25 @@ export function WitnessScenario({
 
         {done ? (
           <div className="flex flex-wrap gap-2">
-            <button
-              type="button"
-              onClick={reset}
-              className="rounded-md border border-[var(--border)] bg-white px-3 py-1.5 text-sm hover:bg-slate-50"
-            >
+            <button type="button" onClick={reset} className="btn-default">
               Try this scenario again
             </button>
-            <Link
-              href={`/report?scenario=${scenarioId}`}
-              className="rounded-md bg-[var(--accent)] text-white px-3 py-1.5 text-sm font-medium"
-            >
-              Write the incident report →
+            <Link href={`/report?scenario=${scenarioId}`} className="btn-primary">
+              Write the incident report
             </Link>
           </div>
         ) : null}
       </div>
 
-      <aside className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm">
-        <h3 className="font-semibold mb-2">Incident facts</h3>
-        <dl className="space-y-1">
+      <aside className="panel">
+        <h3 className="!text-base !mt-0 !mb-2">Incident facts</h3>
+        <dl className="space-y-2 m-0">
           {Object.entries(facts).map(([k, v]) => (
             <div key={k}>
-              <dt className="text-xs uppercase tracking-wide text-slate-500">{k.replace(/_/g, " ")}</dt>
-              <dd>{v}</dd>
+              <dt className="text-sm font-bold text-[var(--foreground)] capitalize">
+                {k.replace(/_/g, " ")}
+              </dt>
+              <dd className="text-sm text-[var(--foreground)] m-0">{v}</dd>
             </div>
           ))}
         </dl>

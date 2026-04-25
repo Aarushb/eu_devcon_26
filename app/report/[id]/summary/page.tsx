@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { notFound } from "next/navigation";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
@@ -17,26 +18,41 @@ export default async function SummaryPage({ params }: { params: Promise<{ id: st
 
   return (
     <div className="space-y-6">
+      <nav aria-label="Breadcrumb" className="breadcrumb no-print">
+        <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li aria-hidden>›</li>
+          <li>
+            <Link href="/report">Incident report</Link>
+          </li>
+          <li aria-hidden>›</li>
+          <li aria-current="page" className="text-[var(--foreground)]">
+            Summary
+          </li>
+        </ol>
+      </nav>
+
       <PrintButton />
 
       <header>
-        <p className="text-xs uppercase tracking-widest text-slate-500">Final submission</p>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Incident Report Summary</h1>
-        <p className="text-xs text-slate-500 mt-1">
+        <h1>Incident report summary</h1>
+        <p className="text-sm text-[var(--muted-text)]">
           Submitted {new Date(row.submittedAt).toLocaleString()}
         </p>
       </header>
 
       {feedback ? <RubricBar feedback={feedback} /> : null}
 
-      <article className="rounded-xl border border-[var(--border)] bg-white p-5">
-        <h2 className="font-semibold mb-2">Report</h2>
-        <p className="whitespace-pre-line text-sm leading-relaxed">{row.content}</p>
+      <article className="panel">
+        <h2 className="!text-base !mt-0 !mb-2">Report</h2>
+        <p className="whitespace-pre-line text-base leading-relaxed m-0">{row.content}</p>
       </article>
 
       {feedback ? (
         <section>
-          <h2 className="font-semibold mb-2">Examiner annotations</h2>
+          <h2>Examiner annotations</h2>
           <AnnotatedReport report={row.content} feedback={feedback} />
         </section>
       ) : null}

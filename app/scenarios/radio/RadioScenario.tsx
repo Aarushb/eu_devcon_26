@@ -31,11 +31,7 @@ export function RadioScenario({
     <div className="grid lg:grid-cols-[1fr_320px] gap-5 items-start">
       <div className="space-y-5">
         <RadioPlayer src={audioSrc} label={title} />
-        {narrative ? (
-          <p className="rounded-md border border-[var(--border)] bg-[var(--surface)] p-3 text-sm text-slate-700">
-            {narrative}
-          </p>
-        ) : null}
+        {narrative ? <div className="well text-sm">{narrative}</div> : null}
 
         <section className="space-y-4" aria-label="Classification questions">
           {questions.map((q, i) => {
@@ -43,30 +39,28 @@ export function RadioScenario({
             const picked = answers[q.id];
             const isCorrect = submitted && picked === q.correct;
             return (
-              <article
-                key={q.id}
-                className={`rounded-xl border p-4 ${
-                  submitted
-                    ? isCorrect
-                      ? "border-emerald-400 bg-emerald-50"
-                      : "border-rose-400 bg-rose-50"
-                    : "border-[var(--border)] bg-[var(--surface)]"
-                }`}
-              >
-                <p className="text-xs uppercase tracking-wide text-slate-500">Q{i + 1}</p>
-                <p className="font-medium mt-1">{q.body}</p>
-                <fieldset disabled={submitted} className="mt-3 space-y-2">
+              <article key={q.id} className="panel">
+                <p className="font-bold text-[var(--foreground)] m-0">Question {i + 1}</p>
+                <p className="font-bold mt-2 mb-3">{q.body}</p>
+                <fieldset disabled={submitted} className="space-y-2">
                   <legend className="sr-only">Options</legend>
                   {q.options.map((opt) => {
                     const id = `${q.id}-${opt}`;
                     const checked = picked === opt;
+                    const isAnswer = submitted && opt === q.correct;
+                    const isWrongPick = submitted && checked && opt !== q.correct;
+                    const stateClass = isAnswer
+                      ? "border-[var(--success)] border-l-[6px]"
+                      : isWrongPick
+                        ? "border-[var(--error)] border-l-[6px]"
+                        : checked
+                          ? "border-[var(--primary)] border-l-[6px]"
+                          : "border-[var(--border)] hover:bg-[var(--surface-muted)]";
                     return (
                       <label
                         key={opt}
                         htmlFor={id}
-                        className={`flex items-start gap-2 rounded-md border p-2 text-sm cursor-pointer ${
-                          checked ? "border-[var(--primary)] bg-slate-50" : "border-[var(--border)] bg-white"
-                        }`}
+                        className={`flex items-start gap-3 border bg-white p-3 text-base cursor-pointer rounded-sm ${stateClass}`}
                       >
                         <input
                           type="radio"
@@ -74,6 +68,7 @@ export function RadioScenario({
                           name={q.id}
                           checked={checked}
                           onChange={() => setAnswers((a) => ({ ...a, [q.id]: opt }))}
+                          className="mt-1"
                         />
                         <span>{opt}</span>
                       </label>
@@ -85,16 +80,19 @@ export function RadioScenario({
                     type="button"
                     onClick={() => setSubmittedFor((s) => ({ ...s, [q.id]: true }))}
                     disabled={!picked}
-                    className="mt-3 rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] px-3 py-1.5 text-sm disabled:opacity-50"
+                    className="btn-primary mt-3 disabled:opacity-50"
                   >
                     Submit
                   </button>
                 ) : (
-                  <div className="mt-3 text-sm space-y-2" aria-live="polite">
-                    <p className="font-semibold">
+                  <div
+                    className={`mt-4 alert ${isCorrect ? "alert-success" : "alert-danger"}`}
+                    aria-live="polite"
+                  >
+                    <strong className="alert-title">
                       {isCorrect ? "Correct." : `Not quite — correct answer: "${q.correct}".`}
-                    </p>
-                    <p className="text-slate-700">{q.explanation}</p>
+                    </strong>
+                    <p className="m-0 text-sm">{q.explanation}</p>
                     {!isCorrect ? (
                       <button
                         type="button"
@@ -102,7 +100,7 @@ export function RadioScenario({
                           setAnswers((a) => ({ ...a, [q.id]: "" }));
                           setSubmittedFor((s) => ({ ...s, [q.id]: false }));
                         }}
-                        className="rounded-md border border-[var(--border)] bg-white px-3 py-1 text-xs hover:bg-slate-50"
+                        className="btn-default mt-3"
                       >
                         Try again
                       </button>
@@ -115,26 +113,18 @@ export function RadioScenario({
         </section>
 
         {anyWrong && transcript ? (
-          <aside
-            aria-live="polite"
-            className="rounded-md border border-sky-300 bg-sky-50 p-3 text-sm text-sky-900"
-          >
-            <strong className="block text-xs uppercase tracking-wide text-sky-700 mb-1">
-              Transcript
-            </strong>
-            <p className="whitespace-pre-line">{transcript}</p>
+          <aside className="alert alert-info" aria-live="polite">
+            <strong className="alert-title">Transcript</strong>
+            <p className="whitespace-pre-line m-0 text-sm">{transcript}</p>
           </aside>
         ) : null}
       </div>
 
-      <aside
-        className="rounded-xl border border-dashed border-[var(--border)] bg-white p-4 text-center text-xs text-slate-500"
-        aria-label="Scene image placeholder"
-      >
-        <div className="aspect-square w-full rounded-md bg-slate-100 grid place-items-center text-slate-400">
+      <aside className="panel text-center" aria-label="Scene image placeholder">
+        <div className="aspect-square w-full bg-[var(--surface-muted)] grid place-items-center text-sm text-[var(--muted-text)] border border-dashed border-[var(--border)]">
           Optional scene image
         </div>
-        <p className="mt-2">
+        <p className="mt-2 text-sm text-[var(--muted-text)] m-0">
           Drop a JPG into <code>/public/static/images/</code> and update the scenario&apos;s{" "}
           <code>image_file</code>.
         </p>

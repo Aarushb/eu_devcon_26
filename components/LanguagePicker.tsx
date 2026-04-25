@@ -1,19 +1,15 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useState } from "react";
 
-export function LanguagePicker() {
-  const [language, setLanguage] = useState<"en" | "hi" | null>(null);
+type Language = "en" | "hi";
+
+export function LanguagePicker({ initialLanguage = "en" }: { initialLanguage?: Language }) {
+  const [language, setLanguage] = useState<Language>(initialLanguage);
   const [pending, setPending] = useState(false);
 
-  useEffect(() => {
-    fetch("/api/session")
-      .then((r) => r.json())
-      .then((s: { language: "en" | "hi" }) => setLanguage(s.language))
-      .catch(() => setLanguage("en"));
-  }, []);
-
-  async function choose(lang: "en" | "hi") {
+  async function choose(lang: Language) {
+    if (lang === language) return;
     setPending(true);
     await fetch("/api/session", {
       method: "POST",
@@ -24,18 +20,19 @@ export function LanguagePicker() {
     setPending(false);
   }
 
-  if (language === null) {
-    return <div aria-live="polite" className="text-sm text-slate-500">Loading…</div>;
-  }
-
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-      <p className="text-sm font-medium mb-2">Preferred language for support material</p>
-      <p className="text-xs text-slate-600 mb-3">
-        The exam is in English. Hindi support helps you bridge concepts in early modules and is gradually
-        removed as you progress.
+    <section className="panel" aria-labelledby="lang-picker-heading">
+      <h2 id="lang-picker-heading" className="!text-lg !mt-0 !mb-1">
+        Support language
+      </h2>
+      <p className="text-sm text-[var(--muted-text)] m-0">
+        The exam is in English. Hindi support fades as you advance.
       </p>
-      <div role="radiogroup" aria-label="Preferred language" className="flex gap-2">
+      <div
+        role="radiogroup"
+        aria-labelledby="lang-picker-heading"
+        className="mt-4 flex flex-wrap gap-2"
+      >
         {(["en", "hi"] as const).map((opt) => {
           const active = language === opt;
           return (
@@ -45,17 +42,13 @@ export function LanguagePicker() {
               aria-checked={active}
               disabled={pending}
               onClick={() => choose(opt)}
-              className={`px-4 py-2 rounded-md border text-sm font-medium transition ${
-                active
-                  ? "bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]"
-                  : "bg-white border-[var(--border)] hover:bg-slate-50"
-              }`}
+              className={active ? "btn-primary" : "btn-default"}
             >
               {opt === "en" ? "English" : "हिंदी (Hindi)"}
             </button>
           );
         })}
       </div>
-    </div>
+    </section>
   );
 }

@@ -20,21 +20,15 @@ export function ConceptRenderer({ mode, english, hindi, terms = [] }: Props) {
 function DualPane({ english, hindi }: { english: string; hindi?: string | null }) {
   return (
     <article className="grid md:grid-cols-2 gap-4">
-      <section
-        lang="hi"
-        className="rounded-xl border border-[var(--hi-border)] bg-[var(--hi-bg)] p-5"
-        aria-label="Hindi explanation"
-      >
-        <h3 className="text-xs uppercase tracking-wide text-amber-900 mb-2">हिंदी / Hindi</h3>
-        <p className="whitespace-pre-line leading-relaxed">{hindi || "[Hindi translation pending setup]"}</p>
+      <section lang="hi" className="panel" aria-label="Hindi explanation">
+        <h3 className="!text-base !mt-0 !mb-2">हिंदी / Hindi</h3>
+        <p className="whitespace-pre-line leading-relaxed m-0">
+          {hindi || "[Hindi translation pending setup]"}
+        </p>
       </section>
-      <section
-        lang="en"
-        className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5"
-        aria-label="English explanation"
-      >
-        <h3 className="text-xs uppercase tracking-wide text-slate-500 mb-2">English</h3>
-        <p className="whitespace-pre-line leading-relaxed">{english}</p>
+      <section lang="en" className="panel" aria-label="English explanation">
+        <h3 className="!text-base !mt-0 !mb-2">English</h3>
+        <p className="whitespace-pre-line leading-relaxed m-0">{english}</p>
       </section>
     </article>
   );
@@ -42,10 +36,12 @@ function DualPane({ english, hindi }: { english: string; hindi?: string | null }
 
 function TooltipConcept({ english, terms }: { english: string; terms: ModuleTerm[] }) {
   return (
-    <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-      <p className="leading-relaxed whitespace-pre-line">{highlightTerms(english, terms)}</p>
+    <article className="panel">
+      <p className="leading-relaxed whitespace-pre-line m-0">{highlightTerms(english, terms)}</p>
       {terms.length > 0 ? (
-        <p className="mt-4 text-xs text-slate-500">Tip: hover or tap highlighted terms for a quick reference.</p>
+        <p className="mt-4 text-sm text-[var(--muted-text)] m-0">
+          Tip: hover or tap highlighted terms for a quick reference.
+        </p>
       ) : null}
     </article>
   );
@@ -53,8 +49,10 @@ function TooltipConcept({ english, terms }: { english: string; terms: ModuleTerm
 
 function EnglishOnly({ english, terms }: { english: string; terms: ModuleTerm[] }) {
   return (
-    <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-5">
-      <p className="leading-relaxed whitespace-pre-line">{highlightTerms(english, terms, false)}</p>
+    <article className="panel">
+      <p className="leading-relaxed whitespace-pre-line m-0">
+        {highlightTerms(english, terms, false)}
+      </p>
     </article>
   );
 }
@@ -83,18 +81,18 @@ function TermTooltip({ term, showHindi }: { term: ModuleTerm; showHindi: boolean
         onMouseEnter={() => setOpen(true)}
         onMouseLeave={() => setOpen(false)}
         onBlur={() => setOpen(false)}
-        className="font-semibold underline decoration-dotted decoration-[var(--primary)] underline-offset-2"
+        className="font-bold text-[var(--link)] underline decoration-dotted underline-offset-2"
       >
         {term.term}
       </button>
       {open ? (
         <span
           role="tooltip"
-          className="absolute left-0 top-full mt-1 z-10 w-64 rounded-md border border-[var(--border)] bg-white p-2 text-xs shadow-md"
+          className="absolute left-0 top-full mt-1 z-10 w-64 border border-[var(--border)] bg-white p-3 text-sm shadow-md"
         >
-          <strong className="block">{term.definition_en}</strong>
+          <strong className="block text-[var(--foreground)]">{term.definition_en}</strong>
           {showHindi && term.definition_hi ? (
-            <span lang="hi" className="block mt-1 text-amber-900">
+            <span lang="hi" className="block mt-1 text-[var(--foreground)]">
               {term.definition_hi}
             </span>
           ) : null}

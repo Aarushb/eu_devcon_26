@@ -2,11 +2,7 @@
 
 export function PrintButton() {
   return (
-    <button
-      type="button"
-      onClick={() => window.print()}
-      className="no-print text-xs text-[var(--primary)] hover:underline"
-    >
+    <button type="button" onClick={() => window.print()} className="btn-default no-print">
       Print this report
     </button>
   );

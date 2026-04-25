@@ -58,35 +58,31 @@ export function VoiceRecorder({ onTranscript }: Props) {
   }
 
   return (
-    <div className="rounded-md border border-[var(--border)] bg-white p-3 space-y-3">
-      <div className="flex items-center gap-3">
+    <div className="well space-y-3">
+      <div className="flex flex-wrap items-center gap-3">
         {!recording ? (
           <button
             type="button"
             onClick={start}
             disabled={transcribing}
-            className="rounded-md bg-rose-600 px-3 py-1.5 text-sm font-semibold text-white disabled:opacity-50"
+            className="btn-primary disabled:opacity-50"
           >
             {transcript ? "Re-record" : "Record response"}
           </button>
         ) : (
-          <button
-            type="button"
-            onClick={stop}
-            className="rounded-md bg-slate-700 px-3 py-1.5 text-sm font-semibold text-white"
-          >
+          <button type="button" onClick={stop} className="btn-default">
             Stop recording
           </button>
         )}
-        <span aria-live="polite" className="text-xs text-slate-600">
+        <span aria-live="polite" className="text-sm text-[var(--muted-text)]">
           {recording ? (
             <span className="inline-flex items-center gap-1">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-rose-500 animate-pulse" />
+              <span aria-hidden className="h-2 w-2 rounded-full bg-[var(--signature-red)] animate-pulse" />
               Recording…
             </span>
           ) : transcribing ? (
             <span className="inline-flex items-center gap-1">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-amber-500 animate-pulse" />
+              <span aria-hidden className="h-2 w-2 rounded-full bg-[var(--info)] animate-pulse" />
               Transcribing… (this can take 10–30s)
             </span>
           ) : transcript ? (
@@ -98,28 +94,27 @@ export function VoiceRecorder({ onTranscript }: Props) {
       </div>
 
       {transcript !== null ? (
-        <div
-          aria-live="polite"
-          className="rounded-md border border-emerald-300 bg-emerald-50 p-3 text-sm"
-        >
-          <p className="text-xs uppercase tracking-wide text-emerald-800 font-semibold mb-1">
-            We heard
-          </p>
+        <div className="alert alert-success" aria-live="polite">
+          <strong className="alert-title">We heard</strong>
           {transcript ? (
-            <p className="text-slate-800 whitespace-pre-line">&ldquo;{transcript}&rdquo;</p>
+            <p className="m-0 text-sm whitespace-pre-line">&ldquo;{transcript}&rdquo;</p>
           ) : (
-            <p className="italic text-slate-600">
+            <p className="m-0 text-sm italic text-[var(--muted-text)]">
               We did not catch any speech. Try recording again, or type your response below.
             </p>
           )}
-          <p className="mt-2 text-xs text-slate-600">
-            The transcript has been copied into the text box below — edit it if anything is off, then
-            submit.
+          <p className="mt-2 text-sm text-[var(--muted-text)] m-0">
+            The transcript has been copied into the text box below — edit it if anything is off,
+            then submit.
           </p>
         </div>
       ) : null}
 
-      {error ? <p className="text-xs text-rose-700">{error}</p> : null}
+      {error ? (
+        <div className="alert alert-danger">
+          <p className="m-0 text-sm">{error}</p>
+        </div>
+      ) : null}
     </div>
   );
 }

@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { scenarios } from "@/lib/db/schema";
@@ -19,22 +20,37 @@ export default async function ReportPage() {
 
   return (
     <div className="space-y-6">
+      <nav aria-label="Breadcrumb" className="breadcrumb">
+        <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li aria-hidden>›</li>
+          <li aria-current="page" className="text-[var(--foreground)]">
+            Incident report
+          </li>
+        </ol>
+      </nav>
+
       <header>
-        <p className="text-xs uppercase tracking-widest text-[var(--accent)]">Final exam practice</p>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">Incident Report</h1>
-        <p className="mt-2 text-slate-700 max-w-prose">
-          Write your official incident report for this event. Use professional language, include all relevant
-          facts, and cite the applicable law. Your report is graded against the ABST rubric: completeness,
-          language objectivity, legal accuracy, and professional clarity.
+        <h1>Incident report</h1>
+        <p className="text-base text-[var(--foreground)] max-w-prose">
+          Write your official incident report for this event. Use professional language, include
+          all relevant facts, and cite the applicable law. Your report is graded against the ABST
+          rubric: completeness, language objectivity, legal accuracy, and professional clarity.
         </p>
       </header>
 
-      <section className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 text-sm">
-        <h2 className="font-semibold mb-2">Incident facts</h2>
+      <section className="panel">
+        <h2 className="!text-base !mt-0 !mb-2">Incident facts</h2>
         {factsBlock ? (
-          <pre className="whitespace-pre-wrap text-slate-700 font-sans">{factsBlock}</pre>
+          <pre className="whitespace-pre-wrap text-sm text-[var(--foreground)] font-sans m-0">
+            {factsBlock}
+          </pre>
         ) : (
-          <p className="text-slate-500">[Placeholder — seed the witness scenario to populate facts]</p>
+          <p className="text-sm text-[var(--muted-text)] m-0">
+            [Placeholder — seed the witness scenario to populate facts]
+          </p>
         )}
       </section>
 

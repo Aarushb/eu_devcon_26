@@ -24,7 +24,6 @@ export function ReportEditor({
 
   useEffect(() => {
     const saved = localStorage.getItem(DRAFT_KEY);
-    // Hydrate from localStorage after mount so SSR markup matches initial client render.
     // eslint-disable-next-line react-hooks/set-state-in-effect
     if (saved) setDraft(saved);
   }, []);
@@ -70,8 +69,8 @@ export function ReportEditor({
 
   return (
     <div className="space-y-5">
-      <article className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4 space-y-3">
-        <label htmlFor="report-text" className="block font-semibold">
+      <article className="panel space-y-3">
+        <label htmlFor="report-text" className="form-label">
           Your incident report
         </label>
         <textarea
@@ -79,15 +78,18 @@ export function ReportEditor({
           value={draft}
           onChange={(e) => setDraft(e.target.value)}
           rows={14}
-          className="w-full rounded-md border border-[var(--border)] p-3 font-mono text-sm leading-relaxed"
+          className="form-control font-mono text-sm leading-relaxed"
           placeholder="On April 24, 2026 at approximately 20:14, while on patrol at…"
           disabled={submitCount >= 2}
         />
-        <div className="flex flex-wrap items-center gap-3 text-xs text-slate-600" aria-live="polite">
+        <div
+          className="flex flex-wrap items-center gap-3 text-sm text-[var(--muted-text)]"
+          aria-live="polite"
+        >
           <span>{wordCount} words</span>
-          <span>·</span>
+          <span aria-hidden>·</span>
           <span>Aim for 150–400 words</span>
-          <span>·</span>
+          <span aria-hidden>·</span>
           <span>{savedAt ? `Auto-saved ${savedAt.toLocaleTimeString()}` : "Auto-save active"}</span>
         </div>
         <div className="flex flex-wrap gap-2">
@@ -96,7 +98,7 @@ export function ReportEditor({
               type="button"
               disabled={submitting || draft.trim().length === 0}
               onClick={() => submit(false)}
-              className="rounded-md bg-[var(--primary)] text-[var(--primary-foreground)] px-4 py-2 text-sm font-medium disabled:opacity-50"
+              className="btn-primary disabled:opacity-50"
             >
               {submitting ? "Grading…" : "Submit for review"}
             </button>
@@ -105,19 +107,16 @@ export function ReportEditor({
               type="button"
               disabled={submitting || draft.trim().length === 0}
               onClick={() => submit(true)}
-              className="rounded-md bg-[var(--accent)] text-white px-4 py-2 text-sm font-medium disabled:opacity-50"
+              className="btn-primary disabled:opacity-50"
             >
               {submitting ? "Grading…" : "Submit final version"}
             </button>
           ) : (
-            <span className="text-sm text-slate-600">Final submission complete.</span>
+            <span className="text-sm text-[var(--foreground)]">Final submission complete.</span>
           )}
           {submissionId && submitCount >= 2 ? (
-            <Link
-              href={`/report/${submissionId}/summary`}
-              className="rounded-md border border-[var(--border)] bg-white px-3 py-1.5 text-sm hover:bg-slate-50"
-            >
-              View printable summary →
+            <Link href={`/report/${submissionId}/summary`} className="btn-default">
+              View printable summary
             </Link>
           ) : null}
         </div>
@@ -128,9 +127,11 @@ export function ReportEditor({
           <RubricBar feedback={feedback} />
           <AnnotatedReport report={draft} feedback={feedback} />
           {submitCount === 1 ? (
-            <p className="text-xs text-slate-600">
-              Edit your report above and submit one more time to lock in your final score.
-            </p>
+            <div className="alert alert-info">
+              <p className="m-0 text-sm">
+                Edit your report above and submit one more time to lock in your final score.
+              </p>
+            </div>
           ) : null}
         </div>
       ) : null}

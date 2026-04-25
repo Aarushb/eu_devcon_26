@@ -9,38 +9,31 @@ const CATEGORY_LABEL: Record<keyof ReportFeedback["rubric"], string> = {
 
 export function RubricBar({ feedback }: { feedback: ReportFeedback }) {
   return (
-    <div className="rounded-xl border border-[var(--border)] bg-[var(--surface)] p-4">
-      <div className="flex items-baseline justify-between mb-3">
-        <h2 className="font-semibold">Rubric</h2>
-        <span className="text-sm text-slate-600">
+    <section className="panel">
+      <div className="flex items-baseline justify-between flex-wrap gap-2 mb-3">
+        <h2 className="!text-lg !mt-0 !mb-0">Rubric</h2>
+        <span className="text-base text-[var(--foreground)]">
           Score: <strong>{feedback.score}/100</strong>
         </span>
       </div>
-      <ul className="grid sm:grid-cols-2 gap-2">
+      <ul className="grid sm:grid-cols-2 gap-3 list-none p-0 m-0">
         {(Object.keys(feedback.rubric) as (keyof ReportFeedback["rubric"])[]).map((k) => {
           const cat = feedback.rubric[k];
           return (
-            <li
-              key={k}
-              className={`rounded-md border p-3 text-sm ${
-                cat.pass ? "border-emerald-300 bg-emerald-50" : "border-rose-300 bg-rose-50"
-              }`}
-            >
-              <div className="flex items-center justify-between">
+            <li key={k} className={`alert ${cat.pass ? "alert-success" : "alert-danger"}`}>
+              <div className="flex items-center justify-between flex-wrap gap-2">
                 <strong>{CATEGORY_LABEL[k]}</strong>
-                <span className={cat.pass ? "text-emerald-700" : "text-rose-700"}>
-                  {cat.pass ? "Pass" : "Needs work"}
-                </span>
+                <span className="text-sm font-bold">{cat.pass ? "Pass" : "Needs work"}</span>
               </div>
-              <p className="mt-1 text-slate-700">{cat.note}</p>
+              <p className="mt-1 text-sm text-[var(--foreground)] m-0">{cat.note}</p>
             </li>
           );
         })}
       </ul>
       {feedback.summary ? (
-        <p className="mt-3 text-sm text-slate-700">{feedback.summary}</p>
+        <p className="mt-3 text-base text-[var(--foreground)] m-0">{feedback.summary}</p>
       ) : null}
-    </div>
+    </section>
   );
 }
 
@@ -57,14 +50,14 @@ export function AnnotatedReport({
       {paragraphs.map((para, i) => {
         const notes = feedback.annotations.filter((a) => a.paragraph_index === i);
         return (
-          <article key={i} className="rounded-md border border-[var(--border)] bg-white p-4">
-            <p className="whitespace-pre-line">{para}</p>
+          <article key={i} className="border border-[var(--border)] bg-white p-4 rounded-sm">
+            <p className="whitespace-pre-line m-0">{para}</p>
             {notes.length > 0 ? (
-              <ul className="mt-2 space-y-1">
+              <ul className="mt-3 space-y-2 list-none p-0 m-0">
                 {notes.map((n, j) => (
-                  <li key={j} className="text-xs rounded bg-slate-100 px-2 py-1">
-                    <strong className="uppercase tracking-wide text-slate-500">{n.category.replace("_", " ")}</strong>{" "}
-                    — {n.comment}
+                  <li key={j} className="bg-[var(--surface-muted)] px-3 py-2 text-sm rounded-sm">
+                    <strong className="capitalize">{n.category.replace("_", " ")}</strong> —{" "}
+                    {n.comment}
                   </li>
                 ))}
               </ul>
@@ -73,11 +66,9 @@ export function AnnotatedReport({
         );
       })}
       {feedback.esl_coaching.length > 0 ? (
-        <aside className="rounded-md border border-sky-300 bg-sky-50 p-3 text-sm text-sky-900">
-          <strong className="block text-xs uppercase tracking-wide text-sky-700 mb-1">
-            Language coaching
-          </strong>
-          <ul className="space-y-1">
+        <aside className="alert alert-info">
+          <strong className="alert-title">Language coaching</strong>
+          <ul className="space-y-1 list-disc pl-5 m-0 text-sm">
             {feedback.esl_coaching.map((c, i) => (
               <li key={i}>
                 &ldquo;{c.phrase}&rdquo; → <strong>{c.suggested}</strong>. {c.why}

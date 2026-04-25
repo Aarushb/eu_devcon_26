@@ -1,3 +1,4 @@
+import Link from "next/link";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { scenarios } from "@/lib/db/schema";
@@ -14,9 +15,12 @@ export default async function RadioPage() {
 
   if (!scenario) {
     return (
-      <p className="rounded-md border border-amber-300 bg-amber-50 p-3 text-sm">
-        No radio scenario seeded. Run <code>npm run db:seed</code>.
-      </p>
+      <div className="alert alert-warning">
+        <strong className="alert-title">No radio scenario seeded.</strong>
+        <p className="m-0 text-sm">
+          Run <code>npm run db:seed</code> to populate scenarios.
+        </p>
+      </div>
     );
   }
 
@@ -33,12 +37,23 @@ export default async function RadioPage() {
 
   return (
     <div className="space-y-6">
+      <nav aria-label="Breadcrumb" className="breadcrumb">
+        <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
+          <li>
+            <Link href="/">Home</Link>
+          </li>
+          <li aria-hidden>›</li>
+          <li aria-current="page" className="text-[var(--foreground)]">
+            Radio scenario
+          </li>
+        </ol>
+      </nav>
+
       <header>
-        <p className="text-xs uppercase tracking-widest text-[var(--accent)]">Scenario A</p>
-        <h1 className="text-2xl md:text-3xl font-bold tracking-tight">{scenario.title}</h1>
-        <p className="mt-2 text-slate-700 max-w-prose">
-          Listen to the dispatch call and answer two classification questions. If you get one wrong, the
-          replay button and full transcript will appear so you can study the cue you missed.
+        <h1>{scenario.title}</h1>
+        <p className="text-base text-[var(--foreground)] max-w-prose">
+          Listen to the dispatch call and answer two classification questions. If you get one wrong,
+          the replay button and full transcript will appear so you can study the cue you missed.
         </p>
       </header>
 
