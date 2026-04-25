@@ -59,6 +59,7 @@ export type ModuleProgress = {
   answered: number;
   correct: number;
   completed: boolean;
+  lastTouchedAt?: string;
 };
 
 export const reportSubmissions = pgTable(

@@ -1,14 +1,16 @@
 @import "tailwindcss";
 
 :root {
-  /* Canada.ca-inspired palette */
-  --background: #ffffff;
-  --foreground: #333333;
+  /* Canada.ca-inspired palette, warmed slightly for a more inviting feel
+     while preserving the government-website character. */
+  --background: #fbf8f3;
+  --foreground: #2a2a28;
   --surface: #ffffff;
-  --surface-muted: #f5f5f5;
-  --border: #cccccc;
-  --border-strong: #555555;
-  --muted-text: #555555;
+  --surface-muted: #f3ede1;
+  --surface-hover: #ede4d2;
+  --border: #d4cdbd;
+  --border-strong: #4a4a46;
+  --muted-text: #5a564d;
   --primary: #26374a;
   --primary-dark: #1c2532;
   --primary-hover: #3f5368;
@@ -16,9 +18,13 @@
   --accent: #555555;
   --accent-hover: #333333;
   --link: #284162;
-  --link-visited: #7834bc;
+  --link-visited: #6b3aa3;
   --link-hover: #0535d2;
   --warn: #ffbf47;
+  /* Inviting CTA — warm gov-style amber, used for "Take exam" only */
+  --cta: #b85c00;
+  --cta-hover: #934800;
+  --cta-foreground: #ffffff;
   --error: #b10e1e;
   --success: #278400;
   --info: #269abc;
@@ -112,6 +118,7 @@
     color: #fff;
   }
 
+  /* Continue / primary action — same as btn-primary visually */
   .btn-call {
     display: inline-flex;
     align-items: center;
@@ -132,6 +139,29 @@
   }
   .btn-call:visited {
     color: #fff;
+  }
+
+  /* Take-exam / high-emphasis action — warm amber, distinct from Continue */
+  .btn-cta {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
+    background: var(--cta);
+    color: var(--cta-foreground);
+    border: 1px solid var(--cta);
+    padding: 0.5rem 1.25rem;
+    border-radius: 4px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 120ms ease;
+  }
+  .btn-cta:hover {
+    background: var(--cta-hover);
+    color: var(--cta-foreground);
+  }
+  .btn-cta:visited {
+    color: var(--cta-foreground);
   }
 
   .btn-default {
@@ -157,7 +187,7 @@
 
   /* Panel - GoC "well" style card */
   .panel {
-    background: #fff;
+    background: var(--surface);
     border: 1px solid var(--border);
     border-top: 4px solid var(--primary);
     padding: 1.25rem;
@@ -166,6 +196,20 @@
 
   .panel-accent {
     border-top-color: var(--border-strong);
+  }
+
+  /* Restrained hover for clickable panels — subtle background tint
+     and primary border accent. No lift, scale, or shadow animation —
+     keeps the government-website feel. */
+  .panel-link {
+    transition: background-color 120ms ease, border-color 120ms ease;
+  }
+  .panel-link:hover {
+    background: var(--surface-muted);
+    border-color: var(--primary);
+  }
+  .panel-link:hover .panel-link-title {
+    text-decoration-thickness: 2px;
   }
 
   /* Inline well — muted gray sub-card */

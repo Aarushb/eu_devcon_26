@@ -45,7 +45,7 @@ export async function updateModuleProgress(
   const base: ModuleProgress = current[key] ?? { answered: 0, correct: 0, completed: false };
   const next: Record<string, ModuleProgress> = {
     ...current,
-    [key]: { ...base, ...patch },
+    [key]: { ...base, ...patch, lastTouchedAt: new Date().toISOString() },
   };
   await db.update(sessions).set({ moduleProgress: next }).where(eq(sessions.id, session.id));
 }

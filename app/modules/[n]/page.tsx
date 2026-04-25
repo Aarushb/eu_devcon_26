@@ -5,6 +5,7 @@ import { db } from "@/lib/db/client";
 import { modules, questions } from "@/lib/db/schema";
 import { ConceptRenderer } from "@/components/ConceptRenderer";
 import { ModuleQuestionList } from "./QuestionList";
+import { BreadcrumbHome } from "@/components/BreadcrumbHome";
 
 export const dynamic = "force-dynamic";
 
@@ -27,7 +28,7 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
       <nav aria-label="Breadcrumb" className="breadcrumb">
         <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
           <li>
-            <Link href="/">Home</Link>
+            <BreadcrumbHome />
           </li>
           <li aria-hidden>›</li>
           <li>

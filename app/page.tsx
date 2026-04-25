@@ -7,6 +7,13 @@ import { ProgressRing } from "@/components/ProgressRing";
 
 export const dynamic = "force-dynamic";
 
+function formatTouched(iso?: string): string | null {
+  if (!iso) return null;
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return null;
+  return d.toLocaleDateString(undefined, { month: "short", day: "numeric", year: "numeric" });
+}
+
 export default async function HomePage() {
   const session = await getOrCreateSession();
   const moduleRows = await db.select().from(modules).orderBy(asc(modules.number));
@@ -20,9 +27,6 @@ export default async function HomePage() {
     moduleRows.find((m) => !session.moduleProgress?.[String(m.number)]?.completed) ??
     moduleRows[moduleRows.length - 1] ??
     null;
-  const lastStudied = [...moduleRows]
-    .reverse()
-    .find((m) => session.moduleProgress?.[String(m.number)]);
 
   return (
     <div className="space-y-8">
@@ -34,65 +38,43 @@ export default async function HomePage() {
         </p>
       </header>
 
-      <section className="grid lg:grid-cols-[1.4fr_1fr] gap-6 items-stretch">
-        <div className="panel">
-          <h2 className="!mb-4">Learning progress</h2>
-          <div className="grid sm:grid-cols-[auto_1fr] gap-6 items-center">
-            <ProgressRing percent={progressPercent} />
-            <div>
-              {currentModule ? (
-                <>
-                  <p className="text-sm text-[var(--border-strong)] mb-1">
-                    Continue with module {currentModule.number}
-                  </p>
-                  <h3 className="text-xl font-bold mb-3 leading-snug">{currentModule.title}</h3>
-                  <Link href={`/modules/${currentModule.number}`} className="btn-call no-underline">
-                    Continue
-                  </Link>
-                </>
-              ) : (
-                <p>No modules available.</p>
-              )}
-              {lastStudied ? (
-                <p className="mt-4 text-sm text-[var(--border-strong)]">
-                  Last studied: Module {lastStudied.number}
-                </p>
-              ) : null}
-              <p className="mt-2 text-sm text-[var(--border-strong)]">
-                {completedCount} of {moduleRows.length} modules complete
-              </p>
-            </div>
-          </div>
+      <section className="panel !p-8">
+        <div className="flex items-baseline justify-between gap-4 mb-6 pb-4 border-b border-[var(--border)]">
+          <h2 className="!m-0">Learning progress</h2>
+          <p className="text-sm text-[var(--muted-text)] m-0 tabular-nums">
+            {completedCount} of {moduleRows.length} modules complete
+          </p>
         </div>
 
-        <div className="grid grid-rows-2 gap-4">
-          <div className="panel">
-            <div className="flex items-start gap-3">
-              <ChartIcon />
-              <div className="flex-1">
-                <h3 className="!text-lg !mb-1">Review learning</h3>
-                <p className="text-sm text-[var(--foreground)] mb-3">
-                  Browse all modules and revisit topics you want to practice.
-                </p>
-                <Link href="#modules" className="btn-primary no-underline">
-                  Explore
-                </Link>
-              </div>
-            </div>
+        <div className="grid lg:grid-cols-[auto_1fr_auto] gap-8 lg:gap-10 items-center">
+          <div className="justify-self-center lg:justify-self-start">
+            <ProgressRing percent={progressPercent} />
           </div>
-          <div className="panel bg-[var(--surface-muted)]">
-            <div className="flex items-start gap-3">
-              <ExamIcon />
-              <div className="flex-1">
-                <h3 className="!text-lg !mb-1">Test your knowledge</h3>
-                <p className="text-sm text-[var(--foreground)] mb-3">
-                  Write a graded incident report against the ABST rubric.
+
+          <div className="min-w-0">
+            {currentModule ? (
+              <>
+                <p className="text-xs uppercase tracking-wider text-[var(--muted-text)] font-bold mb-2">
+                  Continue with module {currentModule.number}
                 </p>
-                <Link href="/report" className="btn-call no-underline">
-                  Start exam
+                <h3 className="text-2xl font-bold mb-5 leading-snug">{currentModule.title}</h3>
+                <Link href={`/modules/${currentModule.number}`} className="btn-call no-underline">
+                  Continue learning
                 </Link>
-              </div>
-            </div>
+              </>
+            ) : (
+              <p className="m-0">No modules available.</p>
+            )}
+          </div>
+
+          <div className="lg:max-w-[14rem] w-full bg-[var(--surface-muted)] border border-[var(--border)] rounded-sm p-5">
+            <p className="text-xs uppercase tracking-wider text-[var(--muted-text)] font-bold mb-2">
+              When you&apos;re ready
+            </p>
+            <h3 className="!text-base !mt-0 mb-4 leading-snug">Take the practice exam</h3>
+            <Link href="/report" className="btn-cta no-underline w-full">
+              Take exam
+            </Link>
           </div>
         </div>
       </section>
@@ -102,16 +84,19 @@ export default async function HomePage() {
         <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0">
           {moduleRows.map((m) => {
             const progress = session.moduleProgress?.[String(m.number)];
+            const touched = formatTouched(progress?.lastTouchedAt);
             return (
               <li key={m.id}>
                 <Link
                   href={`/modules/${m.number}`}
-                  className="block panel hover:border-[var(--primary)] no-underline h-full"
+                  className="block panel panel-link no-underline h-full"
                 >
-                  <h3 className="!text-base !mt-0 leading-snug text-[var(--link)] underline">
+                  <h3 className="panel-link-title !text-base !mt-0 leading-snug text-[var(--link)] underline">
                     Module {m.number}: {m.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[var(--foreground)]">Study the core concepts and answer practice questions.</p>
+                  <p className="mt-2 text-sm text-[var(--foreground)]">
+                    Study the core concepts and answer practice questions.
+                  </p>
                   {progress ? (
                     <p className="mt-2 text-sm font-bold">
                       {progress.completed
@@ -119,40 +104,13 @@ export default async function HomePage() {
                         : `In progress — ${progress.answered} answered`}
                     </p>
                   ) : null}
+                  {touched ? (
+                    <p className="mt-1 text-xs text-[var(--muted-text)]">Last opened {touched}</p>
+                  ) : null}
                 </Link>
               </li>
             );
           })}
-        </ul>
-      </section>
-
-      <section aria-labelledby="scenarios-heading">
-        <h2 id="scenarios-heading">Exam-style scenarios</h2>
-        <ul className="grid sm:grid-cols-3 gap-4 list-none p-0">
-          <li>
-            <Link href="/scenarios/radio" className="block panel hover:border-[var(--primary)] no-underline h-full">
-              <h3 className="!text-base !mt-0 text-[var(--link)] underline">Radio dispatch</h3>
-              <p className="mt-2 text-sm">
-                Listen to a dispatch call and classify the incident.
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link href="/scenarios/witness" className="block panel hover:border-[var(--primary)] no-underline h-full">
-              <h3 className="!text-base !mt-0 text-[var(--link)] underline">Witness incident</h3>
-              <p className="mt-2 text-sm">
-                Respond to a witness using your voice or text. Branching, AI-graded.
-              </p>
-            </Link>
-          </li>
-          <li>
-            <Link href="/report" className="block panel bg-[var(--surface-muted)] hover:border-[var(--primary)] no-underline h-full">
-              <h3 className="!text-base !mt-0 text-[var(--link)] underline">Incident report (final)</h3>
-              <p className="mt-2 text-sm">
-                Write a legally defensible incident report. AI-graded against the ABST rubric.
-              </p>
-            </Link>
-          </li>
         </ul>
       </section>
 
@@ -165,57 +123,5 @@ export default async function HomePage() {
         </dl>
       </div>
     </div>
-  );
-}
-
-function ChartIcon() {
-  return (
-    <svg
-      width="40"
-      height="40"
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden
-      className="shrink-0 text-[var(--primary)]"
-    >
-      <rect x="2" y="2" width="36" height="36" rx="2" stroke="currentColor" strokeWidth="2" />
-      <path
-        d="M8 28L15 20L21 24L30 12"
-        stroke="currentColor"
-        strokeWidth="2.4"
-        strokeLinecap="round"
-        strokeLinejoin="round"
-      />
-      <circle cx="15" cy="20" r="1.8" fill="currentColor" />
-      <circle cx="21" cy="24" r="1.8" fill="currentColor" />
-      <circle cx="30" cy="12" r="1.8" fill="currentColor" />
-    </svg>
-  );
-}
-
-function ExamIcon() {
-  return (
-    <svg
-      width="40"
-      height="40"
-      viewBox="0 0 40 40"
-      fill="none"
-      aria-hidden
-      className="shrink-0 text-[var(--border-strong)]"
-    >
-      <path
-        d="M8 4H24L32 12V36H8V4Z"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinejoin="round"
-      />
-      <path d="M24 4V12H32" stroke="currentColor" strokeWidth="2" strokeLinejoin="round" />
-      <path
-        d="M13 20H27M13 26H27M13 32H21"
-        stroke="currentColor"
-        strokeWidth="2"
-        strokeLinecap="round"
-      />
-    </svg>
   );
 }
