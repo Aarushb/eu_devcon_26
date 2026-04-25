@@ -224,7 +224,7 @@ function defaultScenarios(): SeedScenario[] {
           date: "April 24, 2026",
           location: "Retail floor, Unit 142",
           subject_description:
-            "Adult male, dark hooded sweatshirt, concealed merchandise under clothing, exited via main entrance",
+            "Adult female, dark hooded sweatshirt, concealed merchandise under clothing, exited via main entrance",
           witness:
             "Store associate at till 3 confirms the item was not purchased",
         },
