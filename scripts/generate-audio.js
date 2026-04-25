@@ -45,6 +45,21 @@ const CLIPS = [
     text:
       "The clip has reached the decision point. Because you maintained continuity of observation and the person passed all points of sale, you can now decide how to act within your authority and site policy.",
   },
+  {
+    file: "witness-stage-2.mp3",
+    text:
+      "As you approach to arrest the suspect and inform the individual they are being detained, they respond: Wait, I just forgot to pay. I was literally turning around to go back inside. Their tone is calm, and they are not resisting.",
+  },
+  {
+    file: "witness-stage-3.mp3",
+    text:
+      "A coworker informs you that the individual may have additional unpaid merchandise in their vehicle outside. The suspect is now detained and waiting.",
+  },
+  {
+    file: "witness-stage-4.mp3",
+    text:
+      "While waiting, the suspect says: Can I please call my children? They are waiting for me.",
+  },
 ];
 
 async function streamToBuffer(stream) {
