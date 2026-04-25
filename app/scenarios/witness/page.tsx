@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
-import { scenarios, type ScenarioStage } from "@/lib/db/schema";
+import { scenarios } from "@/lib/db/schema";
 import { WitnessScenario } from "./WitnessScenario";
+import { BreadcrumbHome } from "@/components/BreadcrumbHome";
 
 export const dynamic = "force-dynamic";
 
@@ -35,7 +35,7 @@ export default async function WitnessPage() {
       <nav aria-label="Breadcrumb" className="breadcrumb">
         <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
           <li>
-            <Link href="/">Home</Link>
+            <BreadcrumbHome />
           </li>
           <li aria-hidden>›</li>
           <li aria-current="page" className="text-[var(--foreground)]">
@@ -47,8 +47,8 @@ export default async function WitnessPage() {
       <header>
         <h1>{scenario.title}</h1>
         <p className="text-base text-[var(--foreground)] max-w-prose">
-          A witness is in front of you. Respond using your voice or by typing. Your answer is graded
-          against ABST criteria. If your response is incomplete, the situation will escalate.
+          Watch the incident video. The scenario pauses at key moments for narration and
+          multiple-choice decisions based on ABST expectations.
         </p>
       </header>
 
@@ -57,9 +57,6 @@ export default async function WitnessPage() {
         scene={content.scene}
         openingSpeech={content.opening_speech}
         facts={content.facts ?? {}}
-        imageFile={scenario.imageFile}
-        videoFile={scenario.videoFile}
-        stages={scenario.stages as ScenarioStage[]}
       />
     </div>
   );
