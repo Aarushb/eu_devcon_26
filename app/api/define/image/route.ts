@@ -6,7 +6,7 @@ export const maxDuration = 60;
 
 const REGION = process.env.BEDROCK_IMAGE_REGION ?? process.env.AWS_REGION ?? "us-west-2";
 const IMAGE_MODEL_ID =
-  process.env.BEDROCK_IMAGE_MODEL_ID ?? "stability.stable-image-core-v1:1";
+  process.env.BEDROCK_IMAGE_MODEL_ID ?? "stability.sd3-5-large-v1:0";
 
 let client: BedrockRuntimeClient | null = null;
 function getClient(): BedrockRuntimeClient {
@@ -15,19 +15,23 @@ function getClient(): BedrockRuntimeClient {
 }
 
 export async function POST(req: Request) {
-  let body: { word?: string; context?: string };
+  let body: { word?: string; prompt?: string; context?: string };
   try {
     body = await req.json();
   } catch {
     return Response.json({ error: "invalid json" }, { status: 400 });
   }
   const word = (body.word ?? "").trim();
-  if (!word || word.length > 200) {
-    return Response.json({ error: "word required, <200 chars" }, { status: 400 });
+  const userPrompt = (body.prompt ?? "").trim();
+  if ((!word && !userPrompt) || (word && word.length > 200) || userPrompt.length > 1000) {
+    return Response.json({ error: "word or prompt required, within size limits" }, { status: 400 });
   }
 
-  const prompt = `A simple, clear pictogram-style illustration of "${word}". Flat icon, single subject, plain white background, soft navy and warm beige palette. No text, no letters, no watermark.`;
-  const negative = "text, words, letters, watermark, logo, signature, blurry, low quality, photo of a person's face";
+  const scene =
+    userPrompt ||
+    `A clear illustration of "${word}", showing the meaning visually.`;
+  const prompt = `${scene} Simple, clean illustration style with a plain white background. No text, no letters, no watermark.`;
+  const negative = "text, words, letters, captions, watermark, logo, signature, blurry, low quality";
 
   const cmd = new InvokeModelCommand({
     modelId: IMAGE_MODEL_ID,
@@ -35,6 +39,7 @@ export async function POST(req: Request) {
     accept: "application/json",
     body: JSON.stringify({
       prompt,
+      mode: "text-to-image",
       negative_prompt: negative,
       aspect_ratio: "1:1",
       output_format: "png",

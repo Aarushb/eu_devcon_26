@@ -15,9 +15,15 @@ function getClient(): BedrockRuntimeClient {
 
 const SYSTEM = `You explain words to a beginner English-as-a-second-language student studying for the Alberta Basic Security Training exam.
 
-Reply in 1 to 2 short sentences. Use only common, everyday English words. No legal jargon. No big words. If the word is technical, say what it means in normal life.
+Return ONLY JSON with exactly two fields:
+{
+  "definition": "1 to 2 short sentences in very simple, common English. No legal jargon. No big words.",
+  "image_prompt": "A short, concrete visual scene that illustrates the meaning of the word. Describe people, objects, action, setting — what a picture explaining this word would show. No text or letters in the picture. 1-2 sentences."
+}
 
-Output only the explanation. No preamble, no markdown, no quotes.`;
+Both fields are required. The image_prompt should make the meaning visually obvious to someone who cannot read English well.`;
+
+type Out = { definition: string; image_prompt: string };
 
 export async function POST(req: Request) {
   let body: { word?: string; context?: string };
@@ -32,8 +38,8 @@ export async function POST(req: Request) {
   }
 
   const userMsg = body.context
-    ? `Word or phrase: "${word}"\n\nContext sentence: "${body.context}"\n\nExplain in very simple English.`
-    : `Explain "${word}" in very simple English.`;
+    ? `Word or phrase: "${word}"\n\nContext sentence: "${body.context}"\n\nReturn the JSON.`
+    : `Word or phrase: "${word}"\n\nReturn the JSON.`;
 
   const cmd = new InvokeModelCommand({
     modelId: MODEL_ID,
@@ -41,7 +47,7 @@ export async function POST(req: Request) {
     accept: "application/json",
     body: JSON.stringify({
       anthropic_version: "bedrock-2023-05-31",
-      max_tokens: 200,
+      max_tokens: 400,
       system: SYSTEM,
       messages: [{ role: "user", content: [{ type: "text", text: userMsg }] }],
     }),
@@ -51,7 +57,11 @@ export async function POST(req: Request) {
     const res = await getClient().send(cmd);
     const decoded = JSON.parse(new TextDecoder().decode(res.body));
     const text: string = (decoded?.content?.[0]?.text ?? "").trim();
-    return Response.json({ definition: text });
+    const parsed = parseJson(text);
+    return Response.json({
+      definition: parsed.definition,
+      imagePrompt: parsed.image_prompt,
+    });
   } catch (err) {
     console.error("[api/define] failed", err);
     return Response.json(
@@ -59,4 +69,14 @@ export async function POST(req: Request) {
       { status: 500 },
     );
   }
+}
+
+function parseJson(raw: string): Out {
+  const start = raw.indexOf("{");
+  const end = raw.lastIndexOf("}");
+  if (start === -1 || end === -1) throw new Error("model did not return JSON");
+  const obj = JSON.parse(raw.slice(start, end + 1)) as Partial<Out>;
+  if (!obj.definition) throw new Error("missing definition");
+  if (!obj.image_prompt) throw new Error("missing image_prompt");
+  return { definition: obj.definition, image_prompt: obj.image_prompt };
 }

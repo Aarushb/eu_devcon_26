@@ -2,134 +2,574 @@
   "modules": [
     {
       "number": 1,
-      "description_en": "Introduction to the Security Industry covers who security professionals are, what they do, and the legal framework that governs licensing in Alberta. The Security Services and Investigators Act (SSIA, June 1, 2010) requires anyone who patrols, guards, or detects loss of property for remuneration to hold an individual licence. The primary role of a security professional is OBSERVE — DETER — REPORT, with no powers beyond those of any other private citizen. Topics covered include the licence classes (Security Services, Loss Prevention, Executive Protection, Patrol Dog Handler, Alarm Responder), the application process, the public complaints process (must be filed within 90 days), and the standards of appearance, conduct, and deportment expected of every licensee.",
-      "terms": [
-        { "term": "SSIA", "definition_en": "Security Services and Investigators Act — the Alberta law (in force since June 1, 2010) that licenses and regulates security professionals." },
-        { "term": "Observe – Deter – Report", "definition_en": "The primary role of a security professional: notice what is happening, discourage criminal activity by being present, and accurately report what occurred." },
-        { "term": "Deportment", "definition_en": "The conduct, behaviour, and demeanour expected of a security professional both on and off duty." },
-        { "term": "Registrar", "definition_en": "The Alberta official who issues, renews, suspends, and cancels security professional licences and may refuse an application for cause." },
-        { "term": "Licence class", "definition_en": "The category of security work a licence covers — Security Services, Loss Prevention, Executive Protection, Patrol Dog Handler, or Alarm Responder." }
-      ]
+      "description_en": "Introduction to the Security Industry covers who security professionals are, what they do, and the legal framework that governs licensing in Alberta. The Security Services and Investigators Act (SSIA, June 1, 2010) requires anyone who patrols, guards, or detects loss of property for remuneration to hold an individual licence. The primary role of a security professional is OBSERVE — DETER — REPORT, with no powers beyond those of any other private citizen. Topics covered include the licence classes (Security Services, Loss Prevention, Executive Protection, Patrol Dog Handler, Alarm Responder), the application process, the public complaints process (must be filed within 90 days), and the standards of appearance, conduct, and deportment expected of every licensee."
     },
     {
       "number": 2,
-      "description_en": "The Canadian Legal System and Security Professionals examines the rights and limits that apply to your work. The Canadian Charter of Rights and Freedoms (sections 7–9 in particular) protects every person's right to life, liberty, security of person, freedom from unreasonable search or seizure, and freedom from arbitrary detention. The Criminal Code defines three classes of offence (summary conviction, indictable, and hybrid) and grants citizens — including security professionals — a limited power of arrest under section 494. Section 25 authorizes the use of reasonable force, and section 26 makes anyone criminally responsible for excess force. The module also covers the Trespass to Premises Act, the Petty Trespass Act, the Gaming and Liquor Act (with ProServe and ProTect requirements), and the Employment Standards Code.",
-      "terms": [
-        { "term": "Section 494 (Criminal Code)", "definition_en": "Citizen's power of arrest without warrant — applies to indictable offences witnessed in progress, or any criminal offence on or in relation to property the security professional is protecting." },
-        { "term": "Indictable offence", "definition_en": "A serious Criminal Code offence (e.g., theft over $5,000, break and enter, robbery) for which any citizen may arrest under s. 494(1)(a)." },
-        { "term": "Summary conviction", "definition_en": "A less serious offence (e.g., causing a disturbance, trespassing at night) that does NOT trigger citizen's arrest powers under s. 494(1)(a)." },
-        { "term": "Reasonable force", "definition_en": "Force that is appropriate to the situation, proportional to the threat, and consistent with the physical and mental characteristics of the subject — anything beyond is excessive force (s. 26)." },
-        { "term": "Search with consent", "definition_en": "The only lawful way a security professional can search a person or their belongings; the person can withdraw consent at any time and you must stop immediately." },
-        { "term": "Trespass to Premises Act", "definition_en": "Alberta legislation that lets the owner — or an authorized representative — apprehend a trespasser without warrant and deliver them to a peace officer." }
-      ]
+      "description_en": "The Canadian Legal System and Security Professionals examines the rights and limits that apply to your work. The Canadian Charter of Rights and Freedoms (sections 7–9 in particular) protects every person's right to life, liberty, security of person, freedom from unreasonable search or seizure, and freedom from arbitrary detention. The Criminal Code defines three classes of offence (summary conviction, indictable, and hybrid) and grants citizens — including security professionals — a limited power of arrest under section 494. Section 25 authorizes the use of reasonable force, and section 26 makes anyone criminally responsible for excess force. The module also covers the Trespass to Premises Act, the Petty Trespass Act, the Gaming and Liquor Act (with ProServe and ProTect requirements), and the Employment Standards Code."
     },
     {
       "number": 3,
-      "description_en": "Basic Security Procedures covers the day-to-day skills you will use on every shift: observation (noticing, interpreting, recalling — remember the CAR memory aid: Concentrate, Associate, Repeat), patrol on foot or by vehicle, controlling access to a site, dealing with substance abusers, interacting with the media, traffic and traffic-collision control, post orders, starting and ending a shift, working with a partner, and the use-of-force response continuum. You will also learn how to describe a person systematically using the head-to-toe method (hair, skin, eyes, glasses, facial hair, makeup, piercings, jewellery, watch, tattoos, height, build).",
-      "terms": [
-        { "term": "Post orders", "definition_en": "Written instructions from your employer specifying duties, procedures, and expectations for a particular shift or post — review them before every shift." },
-        { "term": "CAR (memory aid)", "definition_en": "Concentrate, Associate, Repeat — a three-step technique for recalling observed details accurately." },
-        { "term": "Loss prevention", "definition_en": "Plain-clothes security work focused on detecting and deterring theft in retail; an offence of theft is not considered complete until the subject has passed all cashiers and left the store." },
-        { "term": "Access control", "definition_en": "Monitoring and limiting who enters property perimeter, building perimeter, or interior areas based on the owner's instructions — keys, swipe cards, tickets, and ID checks are common tools." },
-        { "term": "Use of force response", "definition_en": "A graduated response continuum: officer presence → verbal communication → empty-hand control → intermediate weapons → lethal force, escalating only as the situation demands." }
-      ]
+      "description_en": "Basic Security Procedures covers the day-to-day skills you will use on every shift: observation (noticing, interpreting, recalling — remember the CAR memory aid: Concentrate, Associate, Repeat), patrol on foot or by vehicle, controlling access to a site, dealing with substance abusers, interacting with the media, traffic and traffic-collision control, post orders, starting and ending a shift, working with a partner, and the use-of-force response continuum. You will also learn how to describe a person systematically using the head-to-toe method (hair, skin, eyes, glasses, facial hair, makeup, piercings, jewellery, watch, tattoos, height, build)."
     },
     {
       "number": 4,
-      "description_en": "Communication for Security Professionals teaches the verbal, non-verbal, and written communication skills that resolve most incidents without escalation. You will learn how active listening, tone, body language, and interpersonal space affect outcomes; how to manage barriers such as language, intoxication, stress, hearing impairment, and emotional state; how to communicate firmly with uncooperative persons while staying professional; and how to conduct an interview using open- and closed-ended questions to collect a clear, accurate account of an incident.",
-      "terms": [
-        { "term": "Active listening", "definition_en": "Giving the speaker full attention, paraphrasing back what you heard, and asking clarifying questions — the foundation of de-escalation." },
-        { "term": "Open-ended question", "definition_en": "A question that invites a narrative answer (\"What did you see?\") — used early in an interview to gather a free account before probing details." },
-        { "term": "Closed-ended question", "definition_en": "A question that elicits a yes/no or specific fact (\"What colour was the jacket?\") — used to confirm details after the witness has given a free account." },
-        { "term": "Verbal de-escalation", "definition_en": "Using calm tone, acknowledgement, and clear options to reduce tension — almost always more effective than force." },
-        { "term": "Non-verbal communication", "definition_en": "Body language, posture, facial expression, eye contact, and personal space — research suggests these carry more meaning than the words themselves." }
-      ]
+      "description_en": "Communication for Security Professionals teaches the verbal, non-verbal, and written communication skills that resolve most incidents without escalation. You will learn how active listening, tone, body language, and interpersonal space affect outcomes; how to manage barriers such as language, intoxication, stress, hearing impairment, and emotional state; how to communicate firmly with uncooperative persons while staying professional; and how to conduct an interview using open- and closed-ended questions to collect a clear, accurate account of an incident."
     },
     {
       "number": 5,
-      "description_en": "Documentation and Evidence covers the records security professionals must keep and the evidentiary standards that make those records useful in court. Topics include the personal duty notebook (entries must be in chronological order, in ink, with no erasures or torn pages, and cross-references must be initialed), witness statements, incident reports (who, what, when, where, why, how), categories and handling of physical evidence, chain of custody, and how to prepare for and give testimony in court. Good notes taken at the time of the event are admissible to refresh your memory on the witness stand, sometimes years later.",
-      "terms": [
-        { "term": "Notebook", "definition_en": "Bound, page-numbered duty notebook used to record observations contemporaneously; entries are made in ink, in chronological order, with no gaps, erasures, or torn pages." },
-        { "term": "Chain of custody", "definition_en": "An unbroken, documented record of who handled a piece of evidence and when — required for that evidence to be admissible in court." },
-        { "term": "Five W's (and H)", "definition_en": "Who, What, When, Where, Why, and How — the questions every incident report must answer." },
-        { "term": "Statement", "definition_en": "A first-person account from a witness, victim, or suspect — written, signed, and dated; corrections are initialled, never erased." },
-        { "term": "Refreshing memory", "definition_en": "A witness in court may consult notes made at the time of an event to refresh their memory; this is why complete, contemporaneous notes are critical." }
-      ]
+      "description_en": "Documentation and Evidence covers the records security professionals must keep and the evidentiary standards that make those records useful in court. Topics include the personal duty notebook (entries must be in chronological order, in ink, with no erasures or torn pages, and cross-references must be initialed), witness statements, incident reports (who, what, when, where, why, how), categories and handling of physical evidence, chain of custody, and how to prepare for and give testimony in court. Good notes taken at the time of the event are admissible to refresh your memory on the witness stand, sometimes years later."
     },
     {
       "number": 6,
-      "description_en": "Response Procedures for Security Professionals covers how to recognize and respond to alarms (intrusion, fire, panic, duress) and how to take charge of an emergency scene until first responders arrive. You will learn the components of common alarm systems, the false-alarm problem and how to reduce it, the priorities of emergency scene management (safety of self, safety of others, security of the scene, summon help, support investigators), and basic responses to fire, medical emergencies, hazardous material releases, bomb threats, and active threats. Your goal is never to play first responder — it is to keep people safe, preserve evidence, and brief the professionals who arrive.",
-      "terms": [
-        { "term": "Alarm system", "definition_en": "A network of sensors, a control panel, and a notification path (siren, monitoring centre, on-site responder) used to detect intrusion, fire, panic, or duress." },
-        { "term": "False alarm", "definition_en": "An alarm signal triggered by user error, equipment fault, or environmental cause rather than a real event — every responder treats every alarm as real until verified." },
-        { "term": "Scene security", "definition_en": "Establishing a perimeter, restricting access to the scene, preserving evidence, and recording everyone who enters or leaves until police arrive." },
-        { "term": "Incident command", "definition_en": "The first qualified responder takes charge until a more senior or specialized responder (police, fire, EMS) arrives and is briefed." },
-        { "term": "RACE (fire response)", "definition_en": "Rescue anyone in immediate danger, Alarm to alert others and call 911, Confine the fire by closing doors, Extinguish only if safe and trained." }
-      ]
+      "description_en": "Response Procedures for Security Professionals covers how to recognize and respond to alarms (intrusion, fire, panic, duress) and how to take charge of an emergency scene until first responders arrive. You will learn the components of common alarm systems, the false-alarm problem and how to reduce it, the priorities of emergency scene management (safety of self, safety of others, security of the scene, summon help, support investigators), and basic responses to fire, medical emergencies, hazardous material releases, bomb threats, and active threats. Your goal is never to play first responder — it is to keep people safe, preserve evidence, and brief the professionals who arrive."
     },
     {
       "number": 7,
-      "description_en": "Health and Safety for Security Professionals covers the personal-safety habits and hazard awareness that keep you on the job year after year. Topics include situational awareness, threat assessment and avoidance, safe approach and stance, common physical hazards on patrol (slips, trips, weather, traffic, animals), bloodborne and airborne pathogens, fatigue and shift-work health (sleep hygiene, nutrition, exercise, mental health), workplace violence, and the protective equipment your employer is required to provide. Alberta's Occupational Health and Safety legislation gives every worker the right to know about hazards, the right to participate in safety decisions, and the right to refuse work they reasonably believe is dangerous.",
-      "terms": [
-        { "term": "Situational awareness", "definition_en": "Continuously scanning your environment, identifying changes, and updating your assessment of threat and escape options." },
-        { "term": "Right to refuse", "definition_en": "Alberta OHS gives every worker the right to refuse work they reasonably believe is dangerous to themselves or others, without reprisal." },
-        { "term": "Personal protective equipment (PPE)", "definition_en": "Clothing, gloves, eye protection, footwear, or other gear provided by your employer to reduce exposure to a specific hazard." },
-        { "term": "Universal precautions", "definition_en": "Treating every body fluid as if it were infectious — gloves, no direct contact, hand washing, and proper disposal of contaminated materials." },
-        { "term": "Shift work", "definition_en": "Work scheduled outside the standard daytime — well-managed sleep, light exposure, and meal timing reduce its long-term health impact." }
-      ]
+      "description_en": "Health and Safety for Security Professionals covers the personal-safety habits and hazard awareness that keep you on the job year after year. Topics include situational awareness, threat assessment and avoidance, safe approach and stance, common physical hazards on patrol (slips, trips, weather, traffic, animals), bloodborne and airborne pathogens, fatigue and shift-work health (sleep hygiene, nutrition, exercise, mental health), workplace violence, and the protective equipment your employer is required to provide. Alberta's Occupational Health and Safety legislation gives every worker the right to know about hazards, the right to participate in safety decisions, and the right to refuse work they reasonably believe is dangerous."
     }
   ],
   "questions": [
-    { "module": 1, "type": "tf", "body": "Only security professionals working in public buildings require a licence in Alberta.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "The Security Services and Investigators Act requires a licence for anyone who patrols, guards, or detects loss of property for remuneration — the type of building is not the test." },
-    { "module": 1, "type": "tf", "body": "A security licence may be transferred to another employee at your company.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "Section 17 of the SSIA states the licence is not transferrable. It is issued to an individual person." },
-    { "module": 1, "type": "mcq", "body": "What is the primary role of a security professional?", "options": ["Arrest, detain, and prosecute", "Observe, deter, and report", "Investigate and convict", "Patrol and confront"], "correct_answer": "Observe, deter, and report", "explanation_en": "Observe – Deter – Report is stated explicitly in the manual as the primary role. Enforcement is left to the police." },
-    { "module": 1, "type": "mcq", "body": "Within how many days of an alleged incident must a public complaint against a security professional be filed?", "options": ["30 days", "60 days", "90 days", "120 days"], "correct_answer": "90 days", "explanation_en": "The SSIA requires public complaints to be submitted in writing within 90 days of the alleged incident." },
-    { "module": 1, "type": "tf", "body": "An individual holding a security professional licence may refer to themselves as a 'peace officer' if they choose to.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "The SSIA prohibits licensees from referring to themselves as a peace officer, police officer, private detective, law enforcement officer, protection officer, or security officer." },
-    { "module": 1, "type": "mcq", "body": "Which of the following is NOT a requirement to apply for a security professional licence in Alberta?", "options": ["18 years of age at the time of application", "Canadian citizen or legally entitled to work in Canada", "Hold a valid Class 5 driver's licence", "No outstanding criminal charges"], "correct_answer": "Hold a valid Class 5 driver's licence", "explanation_en": "The application requirements are age 18+, citizenship/work eligibility, good character, no serious criminal record, no outstanding charges, English fluency, and approved training. A driver's licence is not required by the Act." },
-    { "module": 1, "type": "tf", "body": "You may begin working as a security professional once you have completed the ABST course but before you receive your licence in the mail.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "You are not permitted to work until you have received your licence." },
-
-    { "module": 2, "type": "tf", "body": "A licensed security professional has the legal authority of a peace officer.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "A security professional has the same rights as any other private citizen — no more, no fewer. Peace officer authorities are granted by separate legislation and appointment." },
-    { "module": 2, "type": "mcq", "body": "Under section 494 of the Criminal Code, when may you arrest a person without warrant?", "options": ["Anyone you suspect of any crime", "Only a person you find committing an indictable offence, or a person on or in relation to property you protect", "Only with your supervisor's prior written approval", "Anyone within 24 hours of any reported crime"], "correct_answer": "Only a person you find committing an indictable offence, or a person on or in relation to property you protect", "explanation_en": "Section 494(1)(a) covers indictable offences found in progress; section 494(2) covers any criminal offence on or in relation to property the security professional is protecting." },
-    { "module": 2, "type": "mcq", "body": "Which of the following is an example of an indictable offence?", "options": ["Causing a disturbance", "Loitering", "Theft over $5,000", "Vagrancy"], "correct_answer": "Theft over $5,000", "explanation_en": "Theft over $5,000, robbery, aggravated assault, and break and enter are indictable offences. Causing a disturbance, loitering, and vagrancy are summary conviction offences." },
-    { "module": 2, "type": "tf", "body": "If you arrest someone, you may search them and seize anything in their possession.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "Search after arrest is limited to checking for weapons, evidence of the offence witnessed, escape items, or stolen property — and only when necessary. Whenever possible, wait for police." },
-    { "module": 2, "type": "tf", "body": "If a person consents to a bag search at a venue entrance and then changes their mind partway through, you must stop searching immediately.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "Consent can be withdrawn at any time. You may then deny entry to the venue, but you cannot continue the search." },
-    { "module": 2, "type": "mcq", "body": "Section 26 of the Criminal Code states that anyone authorized to use force is criminally responsible for any excess. What does this mean for you?", "options": ["You are immune from prosecution while on duty", "You may use as much force as you feel is necessary", "Excessive force can result in criminal charges, civil suit, and discipline by your employer", "Force is only judged after the fact by your supervisor"], "correct_answer": "Excessive force can result in criminal charges, civil suit, and discipline by your employer", "explanation_en": "Force must be reasonable and proportional. Excess force is a criminal act and exposes you to civil liability and employer discipline regardless of charges." },
-    { "module": 2, "type": "tf", "body": "Under the Trespass to Premises Act, the owner — or their authorized representative — may apprehend a trespasser without a warrant and deliver them to a peace officer.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "Section 5 of the Trespass to Premises Act gives this authority and requires the trespasser be delivered to a peace officer as soon as practicable." },
-
-    { "module": 3, "type": "mcq", "body": "Observation is best described as a series of three skills:", "options": ["Patrolling, reporting, and arresting", "Noticing, interpreting, and recalling", "Watching, suspecting, and confronting", "Listening, deciding, and acting"], "correct_answer": "Noticing, interpreting, and recalling", "explanation_en": "The manual breaks observation into three steps. Each is a skill you can train: noticing through the senses, interpreting against context, and recalling later when you write your notes." },
-    { "module": 3, "type": "mcq", "body": "The CAR memory aid stands for:", "options": ["Capture, Arrest, Report", "Concentrate, Associate, Repeat", "Confirm, Act, Record", "Calm, Approach, Resolve"], "correct_answer": "Concentrate, Associate, Repeat", "explanation_en": "Concentrate on a specific detail, Associate it with something already familiar, then Repeat it deliberately. Practising CAR makes recall more accurate later." },
-    { "module": 3, "type": "tf", "body": "When describing a person, an estimated height, build, hair, and clothing are more useful in a report than describing their personality.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "Physical descriptors (head-to-toe: hair, skin, eyes, glasses, facial hair, height, build, clothing) are objective and identifiable. Personality is subjective and not useful for identification." },
-    { "module": 3, "type": "mcq", "body": "When is the offence of retail theft considered complete for the purposes of an arrest by a loss prevention worker?", "options": ["When the subject conceals the merchandise", "When the subject moves toward the exit", "When the subject passes all cashiers and leaves the store", "When the subject is questioned"], "correct_answer": "When the subject passes all cashiers and leaves the store", "explanation_en": "If a loss prevention worker detains a suspect before they have passed all cashiers and left the store, the suspect can claim they intended to pay; an arrest in that window may be regarded as unlawful." },
-    { "module": 3, "type": "tf", "body": "A post order is a written instruction from your employer that explains your duties for a specific shift or post.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "Post orders are the authoritative source for what is expected at a particular site. Always review them at the start of every shift." },
-    { "module": 3, "type": "tf", "body": "Wearing earbuds and listening to music while on patrol is acceptable as long as you can still see clearly.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "A portable stereo, earbuds, or smoking on duty all interfere with your senses (especially hearing and smell) and reduce your ability to detect changes in your environment." },
-    { "module": 3, "type": "mcq", "body": "When patrolling a parking lot or parkade, where should you walk?", "options": ["Down the centre of the lane so you have full visibility", "On the side of the roadway because you may not see or hear an approaching car", "Along the painted lines for predictability", "Wherever is most direct"], "correct_answer": "On the side of the roadway because you may not see or hear an approaching car", "explanation_en": "Vehicles approaching at low speed in a parkade are easy to miss; walking on the side keeps you out of their path." },
-
-    { "module": 4, "type": "mcq", "body": "Which type of question is best for getting a witness's free, narrative account of an incident?", "options": ["Closed-ended questions", "Leading questions", "Open-ended questions", "Multiple-choice questions"], "correct_answer": "Open-ended questions", "explanation_en": "Open-ended questions (\"Tell me what happened\") let the witness describe events in their own words first; closed-ended questions are used afterward to confirm specific details." },
-    { "module": 4, "type": "tf", "body": "Body language, tone of voice, and personal space typically carry more meaning than the actual words spoken.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "Communication research consistently finds non-verbal cues dominate the message — especially in tense interactions where word content is processed less accurately." },
-    { "module": 4, "type": "mcq", "body": "When dealing with an uncooperative or agitated person, which approach is generally most effective?", "options": ["Match their volume and intensity to assert control", "Issue immediate ultimatums about consequences", "Use calm tone, active listening, and offer clear options", "Maintain silence until they stop talking"], "correct_answer": "Use calm tone, active listening, and offer clear options", "explanation_en": "Verbal de-escalation — staying calm, acknowledging the person, and presenting options — resolves the vast majority of incidents without force." },
-    { "module": 4, "type": "tf", "body": "Active listening means waiting silently for the other person to finish so you can respond.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "Active listening means giving full attention, reflecting back what you heard, and asking clarifying questions — it is engaged, not silent." },
-    { "module": 4, "type": "mcq", "body": "Which of the following is NOT a typical barrier to communication during an incident?", "options": ["Language differences", "Hearing impairment", "Wearing a uniform", "Intoxication or extreme stress"], "correct_answer": "Wearing a uniform", "explanation_en": "Language, hearing impairment, intoxication, stress, and emotional state are all genuine barriers. A uniform is not — it conveys role and authority." },
-    { "module": 4, "type": "tf", "body": "When conducting an interview, you should ask all your closed-ended questions first, then open-ended ones.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "Open-ended questions first elicit the witness's free account in their own words; closed-ended questions are then used to fill in specific details. Reversing the order can contaminate the account." },
-
-    { "module": 5, "type": "tf", "body": "Notebook entries should be made in ink, in chronological order, with no gaps, erasures, or torn pages.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "These conventions are what make a notebook admissible in court and what allow you to refresh your memory on the witness stand." },
-    { "module": 5, "type": "mcq", "body": "An incident report must answer the:", "options": ["Five W's and H — Who, What, When, Where, Why, and How", "Three R's — Read, Record, Report", "Four P's — People, Place, Purpose, Procedure", "Two M's — Means and Motive"], "correct_answer": "Five W's and H — Who, What, When, Where, Why, and How", "explanation_en": "Every incident report must clearly capture Who was involved, What happened, When and Where it occurred, Why (if known), and How." },
-    { "module": 5, "type": "mcq", "body": "What is 'chain of custody'?", "options": ["A list of who is allowed on a property", "The order in which witnesses testify", "An unbroken, documented record of who handled a piece of evidence and when", "A roster of patrol officers on duty"], "correct_answer": "An unbroken, documented record of who handled a piece of evidence and when", "explanation_en": "Without a documented chain of custody, evidence can be challenged in court and may be ruled inadmissible." },
-    { "module": 5, "type": "tf", "body": "If you make a mistake in your notebook, you should erase it cleanly and rewrite the entry.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "Mistakes are corrected with a single line through the error, the correction written above, and your initials beside it. Erasures destroy evidentiary value." },
-    { "module": 5, "type": "tf", "body": "A witness in court may consult notes made at the time of an event to refresh their memory.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "Refreshing memory from contemporaneous notes is the primary reason your notebook must be complete, accurate, and made at the time of the event." },
-    { "module": 5, "type": "mcq", "body": "Which of the following is the BEST way to record a verbatim quote from a witness?", "options": ["Paraphrase it in your own words", "Write it inside quotation marks exactly as spoken, including grammar and slang", "Translate it into formal English", "Skip the quote and summarize the meaning"], "correct_answer": "Write it inside quotation marks exactly as spoken, including grammar and slang", "explanation_en": "Verbatim quotes — recorded exactly, in quotation marks — preserve the witness's actual words, which may be important in court." },
-
-    { "module": 6, "type": "mcq", "body": "What is the FIRST priority when managing any emergency scene?", "options": ["Investigate the cause", "Identify and protect potential evidence", "Ensure your own safety, then the safety of others", "Notify the media"], "correct_answer": "Ensure your own safety, then the safety of others", "explanation_en": "You can't help anyone if you become a casualty. Self-safety is the foundation; once you are safe, you protect others, secure the scene, summon help, and assist responders." },
-    { "module": 6, "type": "mcq", "body": "The fire-response acronym RACE stands for:", "options": ["Run, Alert, Confine, Extinguish", "Rescue, Alarm, Confine, Extinguish", "React, Alarm, Communicate, Evacuate", "Report, Assess, Control, Evacuate"], "correct_answer": "Rescue, Alarm, Confine, Extinguish", "explanation_en": "Rescue anyone in immediate danger, raise the Alarm and call 911, Confine the fire by closing doors, and Extinguish only if it's safe and you are trained." },
-    { "module": 6, "type": "tf", "body": "Every alarm should be treated as a real event until it is verified otherwise.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "False alarms are common but acting on the assumption of a false alarm is dangerous. Always respond as if real until you have confirmed otherwise." },
-    { "module": 6, "type": "mcq", "body": "When the police arrive at a scene you have been managing, what should you do?", "options": ["Continue to direct the scene; you were there first", "Leave immediately so they can take over without distraction", "Brief the senior officer on what happened, what you did, and where evidence is", "Begin your incident report and ignore them until done"], "correct_answer": "Brief the senior officer on what happened, what you did, and where evidence is", "explanation_en": "Incident command transfers to the more senior responder; your job is to brief them clearly and concisely so they can take over with full context." },
-    { "module": 6, "type": "tf", "body": "If you arrive at a medical emergency and you are not trained in first aid, the safest action is usually to call 911, keep the scene safe, and reassure the patient until paramedics arrive.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "Acting beyond your training can cause harm. Call for help, keep the area safe, and stay with the patient — these actions alone are valuable." },
-    { "module": 6, "type": "mcq", "body": "You receive a bomb threat by telephone. What should you do FIRST?", "options": ["Hang up immediately and call the police", "Stay on the line, listen carefully, note the exact wording, and signal a colleague to alert police", "Begin evacuating the building before notifying anyone", "Search the area where the threat said the device was located"], "correct_answer": "Stay on the line, listen carefully, note the exact wording, and signal a colleague to alert police", "explanation_en": "The caller's wording, voice, and background noise are all evidence. Stay on the line if it is safe to do so and have someone else alert police; do not search for devices yourself." },
-
-    { "module": 7, "type": "tf", "body": "Alberta's Occupational Health and Safety legislation gives every worker the right to refuse work they reasonably believe is dangerous.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "Alberta OHS recognizes three worker rights: the right to know about hazards, the right to participate in safety decisions, and the right to refuse dangerous work without reprisal." },
-    { "module": 7, "type": "mcq", "body": "What is 'situational awareness'?", "options": ["Knowing your post orders by heart", "Continuously scanning your environment, identifying changes, and updating your assessment of threat and escape options", "Memorizing emergency phone numbers", "Recognizing your supervisor's voice on the radio"], "correct_answer": "Continuously scanning your environment, identifying changes, and updating your assessment of threat and escape options", "explanation_en": "Situational awareness is the foundation of personal safety — it lets you avoid trouble before it happens." },
-    { "module": 7, "type": "mcq", "body": "Universal precautions for handling body fluids mean:", "options": ["Only respond if you are sure the fluid is uncontaminated", "Treat every body fluid as if it were infectious — use gloves, avoid direct contact, dispose of materials properly", "Wait for paramedics to handle all fluid contact", "Wash hands before and after, but gloves are optional"], "correct_answer": "Treat every body fluid as if it were infectious — use gloves, avoid direct contact, dispose of materials properly", "explanation_en": "You can't tell by looking whether a fluid carries a bloodborne pathogen, so treat them all as if they did. Gloves are not optional." },
-    { "module": 7, "type": "tf", "body": "If your employer has not provided personal protective equipment for a hazard you face on the job, you should buy your own and continue working.", "options": ["True", "False"], "correct_answer": "False", "explanation_en": "Your employer is required by Alberta OHS to provide PPE appropriate to the hazards of the job. If they have not, raise it with your supervisor; you may also have grounds to refuse the work." },
-    { "module": 7, "type": "mcq", "body": "Which of the following is the BEST practice for managing fatigue on shift work?", "options": ["Drink coffee or energy drinks throughout the shift", "Sleep on patrol when no one is watching", "Maintain consistent sleep, nutrition, exercise, and limit screen time before bed", "Work double shifts on weekends to free up weekdays"], "correct_answer": "Maintain consistent sleep, nutrition, exercise, and limit screen time before bed", "explanation_en": "Long-term fatigue management depends on sleep hygiene, regular schedules, nutrition, and physical activity — not stimulants or compressed double-shifts." },
-    { "module": 7, "type": "tf", "body": "Workplace violence — including threats, harassment, and physical assault — is a recognized occupational hazard for security professionals, and your employer is required to have a workplace violence prevention plan.", "options": ["True", "False"], "correct_answer": "True", "explanation_en": "Alberta OHS specifically requires employers to assess the risk of workplace violence and harassment and to put a written prevention plan in place." }
+    {
+      "module": 1,
+      "type": "tf",
+      "body": "Only security professionals working in public buildings require a licence in Alberta.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "The Security Services and Investigators Act requires a licence for anyone who patrols, guards, or detects loss of property for remuneration — the type of building is not the test."
+    },
+    {
+      "module": 1,
+      "type": "tf",
+      "body": "A security licence may be transferred to another employee at your company.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "Section 17 of the SSIA states the licence is not transferrable. It is issued to an individual person."
+    },
+    {
+      "module": 1,
+      "type": "mcq",
+      "body": "What is the primary role of a security professional?",
+      "options": [
+        "Arrest, detain, and prosecute",
+        "Observe, deter, and report",
+        "Investigate and convict",
+        "Patrol and confront"
+      ],
+      "correct_answer": "Observe, deter, and report",
+      "explanation_en": "Observe – Deter – Report is stated explicitly in the manual as the primary role. Enforcement is left to the police."
+    },
+    {
+      "module": 1,
+      "type": "mcq",
+      "body": "Within how many days of an alleged incident must a public complaint against a security professional be filed?",
+      "options": [
+        "30 days",
+        "60 days",
+        "90 days",
+        "120 days"
+      ],
+      "correct_answer": "90 days",
+      "explanation_en": "The SSIA requires public complaints to be submitted in writing within 90 days of the alleged incident."
+    },
+    {
+      "module": 1,
+      "type": "tf",
+      "body": "An individual holding a security professional licence may refer to themselves as a 'peace officer' if they choose to.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "The SSIA prohibits licensees from referring to themselves as a peace officer, police officer, private detective, law enforcement officer, protection officer, or security officer."
+    },
+    {
+      "module": 1,
+      "type": "mcq",
+      "body": "Which of the following is NOT a requirement to apply for a security professional licence in Alberta?",
+      "options": [
+        "18 years of age at the time of application",
+        "Canadian citizen or legally entitled to work in Canada",
+        "Hold a valid Class 5 driver's licence",
+        "No outstanding criminal charges"
+      ],
+      "correct_answer": "Hold a valid Class 5 driver's licence",
+      "explanation_en": "The application requirements are age 18+, citizenship/work eligibility, good character, no serious criminal record, no outstanding charges, English fluency, and approved training. A driver's licence is not required by the Act."
+    },
+    {
+      "module": 1,
+      "type": "tf",
+      "body": "You may begin working as a security professional once you have completed the ABST course but before you receive your licence in the mail.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "You are not permitted to work until you have received your licence."
+    },
+    {
+      "module": 2,
+      "type": "tf",
+      "body": "A licensed security professional has the legal authority of a peace officer.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "A security professional has the same rights as any other private citizen — no more, no fewer. Peace officer authorities are granted by separate legislation and appointment."
+    },
+    {
+      "module": 2,
+      "type": "mcq",
+      "body": "Under section 494 of the Criminal Code, when may you arrest a person without warrant?",
+      "options": [
+        "Anyone you suspect of any crime",
+        "Only a person you find committing an indictable offence, or a person on or in relation to property you protect",
+        "Only with your supervisor's prior written approval",
+        "Anyone within 24 hours of any reported crime"
+      ],
+      "correct_answer": "Only a person you find committing an indictable offence, or a person on or in relation to property you protect",
+      "explanation_en": "Section 494(1)(a) covers indictable offences found in progress; section 494(2) covers any criminal offence on or in relation to property the security professional is protecting."
+    },
+    {
+      "module": 2,
+      "type": "mcq",
+      "body": "Which of the following is an example of an indictable offence?",
+      "options": [
+        "Causing a disturbance",
+        "Loitering",
+        "Theft over $5,000",
+        "Vagrancy"
+      ],
+      "correct_answer": "Theft over $5,000",
+      "explanation_en": "Theft over $5,000, robbery, aggravated assault, and break and enter are indictable offences. Causing a disturbance, loitering, and vagrancy are summary conviction offences."
+    },
+    {
+      "module": 2,
+      "type": "tf",
+      "body": "If you arrest someone, you may search them and seize anything in their possession.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "Search after arrest is limited to checking for weapons, evidence of the offence witnessed, escape items, or stolen property — and only when necessary. Whenever possible, wait for police."
+    },
+    {
+      "module": 2,
+      "type": "tf",
+      "body": "If a person consents to a bag search at a venue entrance and then changes their mind partway through, you must stop searching immediately.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "Consent can be withdrawn at any time. You may then deny entry to the venue, but you cannot continue the search."
+    },
+    {
+      "module": 2,
+      "type": "mcq",
+      "body": "Section 26 of the Criminal Code states that anyone authorized to use force is criminally responsible for any excess. What does this mean for you?",
+      "options": [
+        "You are immune from prosecution while on duty",
+        "You may use as much force as you feel is necessary",
+        "Excessive force can result in criminal charges, civil suit, and discipline by your employer",
+        "Force is only judged after the fact by your supervisor"
+      ],
+      "correct_answer": "Excessive force can result in criminal charges, civil suit, and discipline by your employer",
+      "explanation_en": "Force must be reasonable and proportional. Excess force is a criminal act and exposes you to civil liability and employer discipline regardless of charges."
+    },
+    {
+      "module": 2,
+      "type": "tf",
+      "body": "Under the Trespass to Premises Act, the owner — or their authorized representative — may apprehend a trespasser without a warrant and deliver them to a peace officer.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "Section 5 of the Trespass to Premises Act gives this authority and requires the trespasser be delivered to a peace officer as soon as practicable."
+    },
+    {
+      "module": 3,
+      "type": "mcq",
+      "body": "Observation is best described as a series of three skills:",
+      "options": [
+        "Patrolling, reporting, and arresting",
+        "Noticing, interpreting, and recalling",
+        "Watching, suspecting, and confronting",
+        "Listening, deciding, and acting"
+      ],
+      "correct_answer": "Noticing, interpreting, and recalling",
+      "explanation_en": "The manual breaks observation into three steps. Each is a skill you can train: noticing through the senses, interpreting against context, and recalling later when you write your notes."
+    },
+    {
+      "module": 3,
+      "type": "mcq",
+      "body": "The CAR memory aid stands for:",
+      "options": [
+        "Capture, Arrest, Report",
+        "Concentrate, Associate, Repeat",
+        "Confirm, Act, Record",
+        "Calm, Approach, Resolve"
+      ],
+      "correct_answer": "Concentrate, Associate, Repeat",
+      "explanation_en": "Concentrate on a specific detail, Associate it with something already familiar, then Repeat it deliberately. Practising CAR makes recall more accurate later."
+    },
+    {
+      "module": 3,
+      "type": "tf",
+      "body": "When describing a person, an estimated height, build, hair, and clothing are more useful in a report than describing their personality.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "Physical descriptors (head-to-toe: hair, skin, eyes, glasses, facial hair, height, build, clothing) are objective and identifiable. Personality is subjective and not useful for identification."
+    },
+    {
+      "module": 3,
+      "type": "mcq",
+      "body": "When is the offence of retail theft considered complete for the purposes of an arrest by a loss prevention worker?",
+      "options": [
+        "When the subject conceals the merchandise",
+        "When the subject moves toward the exit",
+        "When the subject passes all cashiers and leaves the store",
+        "When the subject is questioned"
+      ],
+      "correct_answer": "When the subject passes all cashiers and leaves the store",
+      "explanation_en": "If a loss prevention worker detains a suspect before they have passed all cashiers and left the store, the suspect can claim they intended to pay; an arrest in that window may be regarded as unlawful."
+    },
+    {
+      "module": 3,
+      "type": "tf",
+      "body": "A post order is a written instruction from your employer that explains your duties for a specific shift or post.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "Post orders are the authoritative source for what is expected at a particular site. Always review them at the start of every shift."
+    },
+    {
+      "module": 3,
+      "type": "tf",
+      "body": "Wearing earbuds and listening to music while on patrol is acceptable as long as you can still see clearly.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "A portable stereo, earbuds, or smoking on duty all interfere with your senses (especially hearing and smell) and reduce your ability to detect changes in your environment."
+    },
+    {
+      "module": 3,
+      "type": "mcq",
+      "body": "When patrolling a parking lot or parkade, where should you walk?",
+      "options": [
+        "Down the centre of the lane so you have full visibility",
+        "On the side of the roadway because you may not see or hear an approaching car",
+        "Along the painted lines for predictability",
+        "Wherever is most direct"
+      ],
+      "correct_answer": "On the side of the roadway because you may not see or hear an approaching car",
+      "explanation_en": "Vehicles approaching at low speed in a parkade are easy to miss; walking on the side keeps you out of their path."
+    },
+    {
+      "module": 4,
+      "type": "mcq",
+      "body": "Which type of question is best for getting a witness's free, narrative account of an incident?",
+      "options": [
+        "Closed-ended questions",
+        "Leading questions",
+        "Open-ended questions",
+        "Multiple-choice questions"
+      ],
+      "correct_answer": "Open-ended questions",
+      "explanation_en": "Open-ended questions (\"Tell me what happened\") let the witness describe events in their own words first; closed-ended questions are used afterward to confirm specific details."
+    },
+    {
+      "module": 4,
+      "type": "tf",
+      "body": "Body language, tone of voice, and personal space typically carry more meaning than the actual words spoken.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "Communication research consistently finds non-verbal cues dominate the message — especially in tense interactions where word content is processed less accurately."
+    },
+    {
+      "module": 4,
+      "type": "mcq",
+      "body": "When dealing with an uncooperative or agitated person, which approach is generally most effective?",
+      "options": [
+        "Match their volume and intensity to assert control",
+        "Issue immediate ultimatums about consequences",
+        "Use calm tone, active listening, and offer clear options",
+        "Maintain silence until they stop talking"
+      ],
+      "correct_answer": "Use calm tone, active listening, and offer clear options",
+      "explanation_en": "Verbal de-escalation — staying calm, acknowledging the person, and presenting options — resolves the vast majority of incidents without force."
+    },
+    {
+      "module": 4,
+      "type": "tf",
+      "body": "Active listening means waiting silently for the other person to finish so you can respond.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "Active listening means giving full attention, reflecting back what you heard, and asking clarifying questions — it is engaged, not silent."
+    },
+    {
+      "module": 4,
+      "type": "mcq",
+      "body": "Which of the following is NOT a typical barrier to communication during an incident?",
+      "options": [
+        "Language differences",
+        "Hearing impairment",
+        "Wearing a uniform",
+        "Intoxication or extreme stress"
+      ],
+      "correct_answer": "Wearing a uniform",
+      "explanation_en": "Language, hearing impairment, intoxication, stress, and emotional state are all genuine barriers. A uniform is not — it conveys role and authority."
+    },
+    {
+      "module": 4,
+      "type": "tf",
+      "body": "When conducting an interview, you should ask all your closed-ended questions first, then open-ended ones.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "Open-ended questions first elicit the witness's free account in their own words; closed-ended questions are then used to fill in specific details. Reversing the order can contaminate the account."
+    },
+    {
+      "module": 5,
+      "type": "tf",
+      "body": "Notebook entries should be made in ink, in chronological order, with no gaps, erasures, or torn pages.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "These conventions are what make a notebook admissible in court and what allow you to refresh your memory on the witness stand."
+    },
+    {
+      "module": 5,
+      "type": "mcq",
+      "body": "An incident report must answer the:",
+      "options": [
+        "Five W's and H — Who, What, When, Where, Why, and How",
+        "Three R's — Read, Record, Report",
+        "Four P's — People, Place, Purpose, Procedure",
+        "Two M's — Means and Motive"
+      ],
+      "correct_answer": "Five W's and H — Who, What, When, Where, Why, and How",
+      "explanation_en": "Every incident report must clearly capture Who was involved, What happened, When and Where it occurred, Why (if known), and How."
+    },
+    {
+      "module": 5,
+      "type": "mcq",
+      "body": "What is 'chain of custody'?",
+      "options": [
+        "A list of who is allowed on a property",
+        "The order in which witnesses testify",
+        "An unbroken, documented record of who handled a piece of evidence and when",
+        "A roster of patrol officers on duty"
+      ],
+      "correct_answer": "An unbroken, documented record of who handled a piece of evidence and when",
+      "explanation_en": "Without a documented chain of custody, evidence can be challenged in court and may be ruled inadmissible."
+    },
+    {
+      "module": 5,
+      "type": "tf",
+      "body": "If you make a mistake in your notebook, you should erase it cleanly and rewrite the entry.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "Mistakes are corrected with a single line through the error, the correction written above, and your initials beside it. Erasures destroy evidentiary value."
+    },
+    {
+      "module": 5,
+      "type": "tf",
+      "body": "A witness in court may consult notes made at the time of an event to refresh their memory.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "Refreshing memory from contemporaneous notes is the primary reason your notebook must be complete, accurate, and made at the time of the event."
+    },
+    {
+      "module": 5,
+      "type": "mcq",
+      "body": "Which of the following is the BEST way to record a verbatim quote from a witness?",
+      "options": [
+        "Paraphrase it in your own words",
+        "Write it inside quotation marks exactly as spoken, including grammar and slang",
+        "Translate it into formal English",
+        "Skip the quote and summarize the meaning"
+      ],
+      "correct_answer": "Write it inside quotation marks exactly as spoken, including grammar and slang",
+      "explanation_en": "Verbatim quotes — recorded exactly, in quotation marks — preserve the witness's actual words, which may be important in court."
+    },
+    {
+      "module": 6,
+      "type": "mcq",
+      "body": "What is the FIRST priority when managing any emergency scene?",
+      "options": [
+        "Investigate the cause",
+        "Identify and protect potential evidence",
+        "Ensure your own safety, then the safety of others",
+        "Notify the media"
+      ],
+      "correct_answer": "Ensure your own safety, then the safety of others",
+      "explanation_en": "You can't help anyone if you become a casualty. Self-safety is the foundation; once you are safe, you protect others, secure the scene, summon help, and assist responders."
+    },
+    {
+      "module": 6,
+      "type": "mcq",
+      "body": "The fire-response acronym RACE stands for:",
+      "options": [
+        "Run, Alert, Confine, Extinguish",
+        "Rescue, Alarm, Confine, Extinguish",
+        "React, Alarm, Communicate, Evacuate",
+        "Report, Assess, Control, Evacuate"
+      ],
+      "correct_answer": "Rescue, Alarm, Confine, Extinguish",
+      "explanation_en": "Rescue anyone in immediate danger, raise the Alarm and call 911, Confine the fire by closing doors, and Extinguish only if it's safe and you are trained."
+    },
+    {
+      "module": 6,
+      "type": "tf",
+      "body": "Every alarm should be treated as a real event until it is verified otherwise.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "False alarms are common but acting on the assumption of a false alarm is dangerous. Always respond as if real until you have confirmed otherwise."
+    },
+    {
+      "module": 6,
+      "type": "mcq",
+      "body": "When the police arrive at a scene you have been managing, what should you do?",
+      "options": [
+        "Continue to direct the scene; you were there first",
+        "Leave immediately so they can take over without distraction",
+        "Brief the senior officer on what happened, what you did, and where evidence is",
+        "Begin your incident report and ignore them until done"
+      ],
+      "correct_answer": "Brief the senior officer on what happened, what you did, and where evidence is",
+      "explanation_en": "Incident command transfers to the more senior responder; your job is to brief them clearly and concisely so they can take over with full context."
+    },
+    {
+      "module": 6,
+      "type": "tf",
+      "body": "If you arrive at a medical emergency and you are not trained in first aid, the safest action is usually to call 911, keep the scene safe, and reassure the patient until paramedics arrive.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "Acting beyond your training can cause harm. Call for help, keep the area safe, and stay with the patient — these actions alone are valuable."
+    },
+    {
+      "module": 6,
+      "type": "mcq",
+      "body": "You receive a bomb threat by telephone. What should you do FIRST?",
+      "options": [
+        "Hang up immediately and call the police",
+        "Stay on the line, listen carefully, note the exact wording, and signal a colleague to alert police",
+        "Begin evacuating the building before notifying anyone",
+        "Search the area where the threat said the device was located"
+      ],
+      "correct_answer": "Stay on the line, listen carefully, note the exact wording, and signal a colleague to alert police",
+      "explanation_en": "The caller's wording, voice, and background noise are all evidence. Stay on the line if it is safe to do so and have someone else alert police; do not search for devices yourself."
+    },
+    {
+      "module": 7,
+      "type": "tf",
+      "body": "Alberta's Occupational Health and Safety legislation gives every worker the right to refuse work they reasonably believe is dangerous.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "Alberta OHS recognizes three worker rights: the right to know about hazards, the right to participate in safety decisions, and the right to refuse dangerous work without reprisal."
+    },
+    {
+      "module": 7,
+      "type": "mcq",
+      "body": "What is 'situational awareness'?",
+      "options": [
+        "Knowing your post orders by heart",
+        "Continuously scanning your environment, identifying changes, and updating your assessment of threat and escape options",
+        "Memorizing emergency phone numbers",
+        "Recognizing your supervisor's voice on the radio"
+      ],
+      "correct_answer": "Continuously scanning your environment, identifying changes, and updating your assessment of threat and escape options",
+      "explanation_en": "Situational awareness is the foundation of personal safety — it lets you avoid trouble before it happens."
+    },
+    {
+      "module": 7,
+      "type": "mcq",
+      "body": "Universal precautions for handling body fluids mean:",
+      "options": [
+        "Only respond if you are sure the fluid is uncontaminated",
+        "Treat every body fluid as if it were infectious — use gloves, avoid direct contact, dispose of materials properly",
+        "Wait for paramedics to handle all fluid contact",
+        "Wash hands before and after, but gloves are optional"
+      ],
+      "correct_answer": "Treat every body fluid as if it were infectious — use gloves, avoid direct contact, dispose of materials properly",
+      "explanation_en": "You can't tell by looking whether a fluid carries a bloodborne pathogen, so treat them all as if they did. Gloves are not optional."
+    },
+    {
+      "module": 7,
+      "type": "tf",
+      "body": "If your employer has not provided personal protective equipment for a hazard you face on the job, you should buy your own and continue working.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "False",
+      "explanation_en": "Your employer is required by Alberta OHS to provide PPE appropriate to the hazards of the job. If they have not, raise it with your supervisor; you may also have grounds to refuse the work."
+    },
+    {
+      "module": 7,
+      "type": "mcq",
+      "body": "Which of the following is the BEST practice for managing fatigue on shift work?",
+      "options": [
+        "Drink coffee or energy drinks throughout the shift",
+        "Sleep on patrol when no one is watching",
+        "Maintain consistent sleep, nutrition, exercise, and limit screen time before bed",
+        "Work double shifts on weekends to free up weekdays"
+      ],
+      "correct_answer": "Maintain consistent sleep, nutrition, exercise, and limit screen time before bed",
+      "explanation_en": "Long-term fatigue management depends on sleep hygiene, regular schedules, nutrition, and physical activity — not stimulants or compressed double-shifts."
+    },
+    {
+      "module": 7,
+      "type": "tf",
+      "body": "Workplace violence — including threats, harassment, and physical assault — is a recognized occupational hazard for security professionals, and your employer is required to have a workplace violence prevention plan.",
+      "options": [
+        "True",
+        "False"
+      ],
+      "correct_answer": "True",
+      "explanation_en": "Alberta OHS specifically requires employers to assess the risk of workplace violence and harassment and to put a written prevention plan in place."
+    }
   ]
 }

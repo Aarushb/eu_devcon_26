@@ -66,38 +66,51 @@ export function DefineOnSelect() {
     const ctrl = new AbortController();
     abortRef.current = ctrl;
 
-    // Fire both calls in parallel.
-    fetch("/api/define", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ word: s.text, context: s.context }),
-      signal: ctrl.signal,
-    })
-      .then(async (r) => {
-        const data = await r.json();
-        if (!r.ok) throw new Error(data?.error ?? "define failed");
-        setDefinition(data.definition ?? "");
-      })
-      .catch((err) => {
-        if ((err as Error).name === "AbortError") return;
-        setDefinitionErr((err as Error).message);
-      });
+    // 1. Get definition + AI-crafted image prompt from Haiku.
+    // 2. Pass that image prompt to Stable Diffusion.
+    void runDefine(s, ctrl);
+  }
 
-    fetch("/api/define/image", {
-      method: "POST",
-      headers: { "content-type": "application/json" },
-      body: JSON.stringify({ word: s.text, context: s.context }),
-      signal: ctrl.signal,
-    })
-      .then(async (r) => {
-        const data = await r.json();
-        if (!r.ok) throw new Error(data?.error ?? "image failed");
-        setImageUrl(data.imageDataUrl ?? null);
-      })
-      .catch((err) => {
-        if ((err as Error).name === "AbortError") return;
-        setImageErr((err as Error).message);
+  async function runDefine(s: Selection, ctrl: AbortController) {
+    let imagePrompt: string | undefined;
+
+    try {
+      const r = await fetch("/api/define", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ word: s.text, context: s.context }),
+        signal: ctrl.signal,
       });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data?.error ?? "define failed");
+      setDefinition(data.definition ?? "");
+      imagePrompt = data.imagePrompt;
+    } catch (err) {
+      if ((err as Error).name === "AbortError") return;
+      setDefinitionErr((err as Error).message);
+      // If text failed, image also has nothing to base its scene on. Bail.
+      setImageErr("skipped");
+      return;
+    }
+
+    try {
+      const r = await fetch("/api/define/image", {
+        method: "POST",
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({
+          word: s.text,
+          prompt: imagePrompt,
+          context: s.context,
+        }),
+        signal: ctrl.signal,
+      });
+      const data = await r.json();
+      if (!r.ok) throw new Error(data?.error ?? "image failed");
+      setImageUrl(data.imageDataUrl ?? null);
+    } catch (err) {
+      if ((err as Error).name === "AbortError") return;
+      setImageErr((err as Error).message);
+    }
   }
 
   function closeModal() {
