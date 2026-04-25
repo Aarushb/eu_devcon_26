@@ -2,6 +2,9 @@
   "name": "guardready",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20"
+  },
   "scripts": {
     "dev": "next dev",
     "dev:all": "concurrently -n db,web -c blue,green \"docker compose up\" \"next dev\"",
@@ -10,6 +13,7 @@
     "lint": "eslint",
     "db:up": "docker compose up -d postgres",
     "db:down": "docker compose down",
+    "db:reset": "docker compose down -v && docker compose up -d postgres && drizzle-kit push && tsx scripts/seed.ts",
     "db:push": "drizzle-kit push",
     "db:studio": "drizzle-kit studio",
     "db:seed": "tsx scripts/seed.ts",
@@ -25,8 +29,8 @@
     "drizzle-orm": "^0.45.2",
     "next": "16.2.4",
     "postgres": "^3.4.9",
-    "react": "19.2.4",
-    "react-dom": "19.2.4",
+    "react": "^19.2.5",
+    "react-dom": "^19.2.5",
     "zod": "^4.3.6"
   },
   "devDependencies": {

@@ -8,7 +8,7 @@ services:
       POSTGRES_PASSWORD: guardready
       POSTGRES_DB: guardready
     ports:
-      - "5432:5432"
+      - "55432:5432"
     volumes:
       - guardready_pg:/var/lib/postgresql/data
     healthcheck:
