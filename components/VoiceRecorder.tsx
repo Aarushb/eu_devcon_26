@@ -6,55 +6,147 @@ type Props = {
   onTranscript: (text: string) => void;
 };
 
+const SAMPLE_RATE = 16000;
+
+// Builds a standard 16-bit PCM WAV blob from the recorded Int16 samples.
+function buildWavBlob(samples: Int16Array, sampleRate: number): Blob {
+  const dataBytes = samples.length * 2;
+  const buffer = new ArrayBuffer(44 + dataBytes);
+  const view = new DataView(buffer);
+
+  function writeString(offset: number, s: string) {
+    for (let i = 0; i < s.length; i++) view.setUint8(offset + i, s.charCodeAt(i));
+  }
+
+  writeString(0, "RIFF");
+  view.setUint32(4, 36 + dataBytes, true);
+  writeString(8, "WAVE");
+  writeString(12, "fmt ");
+  view.setUint32(16, 16, true); // fmt chunk size
+  view.setUint16(20, 1, true); // PCM
+  view.setUint16(22, 1, true); // mono
+  view.setUint32(24, sampleRate, true);
+  view.setUint32(28, sampleRate * 2, true); // byte rate
+  view.setUint16(32, 2, true); // block align
+  view.setUint16(34, 16, true); // bits per sample
+  writeString(36, "data");
+  view.setUint32(40, dataBytes, true);
+
+  // Copy PCM samples after the header.
+  const pcmBytes = new Uint8Array(buffer, 44);
+  pcmBytes.set(new Uint8Array(samples.buffer, samples.byteOffset, samples.byteLength));
+
+  return new Blob([buffer], { type: "audio/wav" });
+}
+
 export function VoiceRecorder({ onTranscript }: Props) {
   const [recording, setRecording] = useState(false);
   const [transcribing, setTranscribing] = useState(false);
   const [transcript, setTranscript] = useState<string | null>(null);
   const [error, setError] = useState<string | null>(null);
-  const recorderRef = useRef<MediaRecorder | null>(null);
-  const chunksRef = useRef<Blob[]>([]);
+
+  const ctxRef = useRef<AudioContext | null>(null);
+  const sourceRef = useRef<MediaStreamAudioSourceNode | null>(null);
+  const workletRef = useRef<AudioWorkletNode | null>(null);
+  const streamRef = useRef<MediaStream | null>(null);
+  const samplesRef = useRef<Int16Array[]>([]);
 
   async function start() {
     setError(null);
     setTranscript(null);
+    samplesRef.current = [];
+
+    let media: MediaStream;
     try {
-      const stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-      const rec = new MediaRecorder(stream);
-      chunksRef.current = [];
-      rec.ondataavailable = (e) => chunksRef.current.push(e.data);
-      rec.onstop = async () => {
-        stream.getTracks().forEach((t) => t.stop());
-        const blob = new Blob(chunksRef.current, { type: rec.mimeType });
-        setTranscribing(true);
-        try {
-          const res = await fetch("/api/transcribe", {
-            method: "POST",
-            headers: { "content-type": blob.type || "audio/webm" },
-            body: await blob.arrayBuffer(),
-          });
-          if (!res.ok) throw new Error(`Transcribe failed (${res.status})`);
-          const data = (await res.json()) as { transcript: string };
-          const text = data.transcript ?? "";
-          setTranscript(text);
-          onTranscript(text);
-        } catch (err) {
-          setError(err instanceof Error ? err.message : "Transcription failed");
-        } finally {
-          setTranscribing(false);
-        }
-      };
-      rec.start();
-      recorderRef.current = rec;
-      setRecording(true);
-    } catch (err) {
+      media = await navigator.mediaDevices.getUserMedia({
+        audio: {
+          channelCount: 1,
+          echoCancellation: true,
+          noiseSuppression: true,
+          autoGainControl: true,
+        },
+      });
+    } catch {
       setError("Microphone permission denied or unavailable.");
-      console.error(err);
+      return;
+    }
+    streamRef.current = media;
+
+    let ctx: AudioContext;
+    try {
+      ctx = new AudioContext({ sampleRate: SAMPLE_RATE });
+      ctxRef.current = ctx;
+      await ctx.audioWorklet.addModule("/pcm-worklet.js");
+    } catch (err) {
+      console.warn("[VoiceRecorder] audio init failed", err);
+      setError(err instanceof Error ? err.message : "Audio worklet failed to load");
+      cleanupMedia();
+      return;
+    }
+
+    const source = ctx.createMediaStreamSource(media);
+    const node = new AudioWorkletNode(ctx, "pcm-processor");
+    sourceRef.current = source;
+    workletRef.current = node;
+
+    node.port.onmessage = (e) => {
+      // Buffer Int16 samples for upload on stop.
+      samplesRef.current.push(new Int16Array(e.data as ArrayBuffer));
+    };
+
+    source.connect(node);
+    // Intentionally do not connect to ctx.destination — silence playback.
+    setRecording(true);
+  }
+
+  async function stop() {
+    setRecording(false);
+    cleanupMedia();
+
+    // Concatenate all captured Int16 chunks into one buffer.
+    const total = samplesRef.current.reduce((n, c) => n + c.length, 0);
+    const merged = new Int16Array(total);
+    let offset = 0;
+    for (const chunk of samplesRef.current) {
+      merged.set(chunk, offset);
+      offset += chunk.length;
+    }
+    samplesRef.current = [];
+
+    if (merged.length === 0) {
+      setError("No audio captured. Try again.");
+      return;
+    }
+
+    const wav = buildWavBlob(merged, SAMPLE_RATE);
+    setTranscribing(true);
+    try {
+      const res = await fetch("/api/transcribe", {
+        method: "POST",
+        headers: { "content-type": "audio/wav" },
+        body: await wav.arrayBuffer(),
+      });
+      if (!res.ok) throw new Error(`Transcribe failed (${res.status})`);
+      const data = (await res.json()) as { transcript: string };
+      const text = data.transcript ?? "";
+      setTranscript(text);
+      onTranscript(text);
+    } catch (err) {
+      setError(err instanceof Error ? err.message : "Transcription failed");
+    } finally {
+      setTranscribing(false);
     }
   }
 
-  function stop() {
-    recorderRef.current?.stop();
-    setRecording(false);
+  function cleanupMedia() {
+    streamRef.current?.getTracks().forEach((t) => t.stop());
+    workletRef.current?.disconnect();
+    sourceRef.current?.disconnect();
+    ctxRef.current?.close().catch(() => {});
+    streamRef.current = null;
+    workletRef.current = null;
+    sourceRef.current = null;
+    ctxRef.current = null;
   }
 
   return (
@@ -77,12 +169,12 @@ export function VoiceRecorder({ onTranscript }: Props) {
         <span aria-live="polite" className="text-sm text-[var(--muted-text)]">
           {recording ? (
             <span className="inline-flex items-center gap-1">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-[var(--signature-red)] animate-pulse" />
+              <span aria-hidden className="h-2 w-2 rounded-full bg-[var(--signature-red)]" />
               Recording…
             </span>
           ) : transcribing ? (
             <span className="inline-flex items-center gap-1">
-              <span aria-hidden className="h-2 w-2 rounded-full bg-[var(--info)] animate-pulse" />
+              <span aria-hidden className="h-2 w-2 rounded-full bg-[var(--info)]" />
               Transcribing… (this can take 10–30s)
             </span>
           ) : transcript ? (
@@ -100,13 +192,9 @@ export function VoiceRecorder({ onTranscript }: Props) {
             <p className="m-0 text-sm whitespace-pre-line">&ldquo;{transcript}&rdquo;</p>
           ) : (
             <p className="m-0 text-sm italic text-[var(--muted-text)]">
-              We did not catch any speech. Try recording again, or type your response below.
+              We did not catch any speech. Try recording again.
             </p>
           )}
-          <p className="mt-2 text-sm text-[var(--muted-text)] m-0">
-            The transcript has been copied into the text box below — edit it if anything is off,
-            then submit.
-          </p>
         </div>
       ) : null}
 

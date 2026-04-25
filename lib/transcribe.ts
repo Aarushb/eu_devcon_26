@@ -39,6 +39,15 @@ export async function transcribeAudio(args: {
   const jobId = `gr-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
   const format = pickFormat(args.mime);
   const objectKey = key(`uploads/${jobId}.${format}`);
+  console.log("[transcribe] received", {
+    jobId,
+    mime: args.mime,
+    format,
+    bytes: args.audio.byteLength,
+  });
+  if (args.audio.byteLength < 500) {
+    console.warn("[transcribe] audio body is tiny — likely empty recording");
+  }
 
   await s3.send(
     new PutObjectCommand({
@@ -72,7 +81,7 @@ export async function transcribeAudio(args: {
     if (state === "FAILED") {
       throw new Error(status.TranscriptionJob?.FailureReason ?? "Transcribe job failed");
     }
-    await new Promise((r) => setTimeout(r, 1500));
+    await new Promise((r) => setTimeout(r, 400));
   }
 
   const obj = await s3.send(new GetObjectCommand({ Bucket: BUCKET, Key: outputKey }));
