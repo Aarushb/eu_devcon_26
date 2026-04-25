@@ -221,9 +221,6 @@ export function RadioDispatchScenario({ scene, facts, stages, stageAudio }: Prop
               <PowerIcon />
               <span>Connect to Control</span>
             </button>
-            <span className="text-sm text-[var(--muted-text)]">
-              Microphone access will be requested when you record your first transmission.
-            </span>
           </div>
         ) : !done && currentStage ? (
           <article className="panel space-y-3">
@@ -282,9 +279,8 @@ function ConsoleBanner() {
       <div className="bg-[var(--primary)] text-white px-3 py-2 flex items-center font-mono text-[11px] uppercase tracking-[0.18em] font-bold">
         Dispatch Console
       </div>
-      <div className="flex-1 px-3 py-2 bg-white flex items-center justify-between text-[11px] uppercase tracking-[0.14em] text-[var(--muted-text)] font-mono">
-        <span>Restricted — training simulation</span>
-        <span className="hidden sm:inline">ABST · Module 6 — Radio communications</span>
+      <div className="flex-1 px-3 py-2 bg-white flex items-center justify-end text-[11px] uppercase tracking-[0.14em] text-[var(--muted-text)] font-mono">
+        <span>ABST · Module 6 — Radio communications</span>
       </div>
     </div>
   );
