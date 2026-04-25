@@ -31,6 +31,9 @@ yarn-error.log*
 .pnpm-debug.log*
 firebase-debug.log*
 
+# editor / agent local state
+.claude/
+
 # env files (can opt-in for committing if needed)
 .env*
 !.env.example
