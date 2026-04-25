@@ -45,10 +45,7 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
         <h1>Module {number}: {moduleRow.title}</h1>
       </header>
 
-      <ConceptRenderer
-        english={moduleRow.descriptionEn}
-        terms={moduleRow.terms ?? []}
-      />
+      <ConceptRenderer english={moduleRow.descriptionEn} />
 
       <section aria-labelledby="questions-heading" className="space-y-4">
         <div className="flex items-baseline justify-between">
