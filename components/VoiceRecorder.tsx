@@ -56,6 +56,19 @@ export function VoiceRecorder({ onTranscript }: Props) {
     setTranscript(null);
     samplesRef.current = [];
 
+    if (typeof window !== "undefined" && !window.isSecureContext) {
+      setError(
+        "Microphone requires HTTPS. Open this site over https:// (or localhost) and try again."
+      );
+      return;
+    }
+    if (!navigator.mediaDevices?.getUserMedia) {
+      setError(
+        "This browser does not expose navigator.mediaDevices. Use a recent Chrome/Safari/Firefox over HTTPS."
+      );
+      return;
+    }
+
     let media: MediaStream;
     try {
       media = await navigator.mediaDevices.getUserMedia({
@@ -66,8 +79,21 @@ export function VoiceRecorder({ onTranscript }: Props) {
           autoGainControl: true,
         },
       });
-    } catch {
-      setError("Microphone permission denied or unavailable.");
+    } catch (err) {
+      const name = (err as DOMException)?.name ?? "";
+      const msg = (err as Error)?.message ?? "";
+      console.warn("[VoiceRecorder] getUserMedia failed", name, msg, err);
+      if (name === "NotAllowedError" || name === "SecurityError") {
+        setError(
+          "Microphone permission was blocked. Click the lock icon in the address bar, allow microphone access, then reload."
+        );
+      } else if (name === "NotFoundError" || name === "OverconstrainedError") {
+        setError("No microphone was found on this device.");
+      } else if (name === "NotReadableError") {
+        setError("Microphone is in use by another app. Close it and try again.");
+      } else {
+        setError(`Microphone unavailable (${name || "unknown"}): ${msg}`);
+      }
       return;
     }
     streamRef.current = media;
