@@ -6,14 +6,16 @@ Helps students master the 7 ABST modules, practice radio dispatch comprehension,
 
 ## What's distinctive
 
-- **AI-graded scenarios** (Amazon Bedrock, Claude Haiku 4.5): structured-JSON rubric output, branching escalation when responses are insufficient.
-- **Voice → text** witness response via Amazon Transcribe (S3 upload → async job → "We heard:" confirmation).
+- **AI-graded open-ended work** (Amazon Bedrock, Claude Haiku 4.5): structured-JSON rubric output for radio responses and incident-report narratives, with branching escalation when answers are insufficient.
+- **Real-time voice → text** via Amazon Transcribe Streaming — 16 kHz PCM captured by an `AudioWorklet`, streamed straight to AWS, transcripts returned in 1–2 s instead of the 8–15 s a batch job takes.
+- **Polly-narrated witness scenario** — four-stage citizen's-arrest flow with video clips, narration overlays, MCQs and a Section 494 fill-in-the-blank.
 - **Printable incident report** with inline rubric annotations.
+- **Live on AWS** — ECS on Fargate behind CloudFront for HTTPS (mic APIs require a secure context), RDS Postgres in a private VPC, content reseeded via a token-gated admin endpoint.
 - WCAG 2.1 AA from component one.
 
 ## Stack
 
-Next.js 16.2 (App Router, Turbopack) · React 19.2 · Tailwind v4 · Drizzle ORM · PostgreSQL 16 · AWS SDK v3 (Bedrock / Transcribe / S3).
+Next.js 16.2 (App Router, Turbopack) · React 19.2 · Tailwind v4 · Drizzle ORM · PostgreSQL 16 (RDS) · AWS SDK v3 (Bedrock / Transcribe Streaming / Polly / S3) · ECS Fargate · CloudFront · ECR · ALB · Secrets Manager.
 
 ## Quick start
 
@@ -56,7 +58,27 @@ npm run db:reset    # destroys the volume, re-pushes schema, re-seeds
 ## Offline AWS pipelines
 
 ```bash
-npm run audio:generate       # prints Polly CLI commands (does NOT call Polly)
+npm run audio:generate       # synthesizes scenario narration mp3s via Polly
+                             # writes to public/static/audio/
+```
+
+## Deploying
+
+Production runs on ECS Fargate (linux/arm64) behind CloudFront. The deploy script handles build → push → roll, and optionally re-seeds prod content via the admin endpoint:
+
+```bash
+./scripts/deploy.sh                # build + push + roll
+./scripts/deploy.sh --seed         # ...then refresh prod content via /api/admin/seed
+./scripts/deploy.sh --seed-only    # skip build/push/roll, just reseed prod
+./scripts/deploy.sh --no-build     # roll the existing image
+```
+
+The seed endpoint is token-gated. The script reads the existing `SEED_TOKEN` from the task definition (or registers a new revision with one if missing), then `curl`s the admin endpoint via the ALB. Prod RDS is in a private VPC — laptops can't reach it directly.
+
+To put HTTPS in front of the ALB (required for `navigator.mediaDevices.getUserMedia`):
+
+```bash
+./scripts/cloudfront-setup.sh      # one-shot: creates a CloudFront distribution
 ```
 
 ## Bedrock model ID gotcha
