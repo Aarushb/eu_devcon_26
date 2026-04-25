@@ -1,8 +1,8 @@
-import Link from "next/link";
 import { eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
-import { scenarios } from "@/lib/db/schema";
-import { RadioScenario } from "./RadioScenario";
+import { scenarios, type ScenarioStage } from "@/lib/db/schema";
+import { RadioDispatchScenario } from "./RadioDispatchScenario";
+import { BreadcrumbHome } from "@/components/BreadcrumbHome";
 
 export const dynamic = "force-dynamic";
 
@@ -25,14 +25,9 @@ export default async function RadioPage() {
   }
 
   const content = scenario.content as {
-    narrative?: string;
-    questions: {
-      id: string;
-      body: string;
-      options: string[];
-      correct: string;
-      explanation: string;
-    }[];
+    scene?: string;
+    facts?: Record<string, string>;
+    stageAudio?: Record<string, string>;
   };
 
   return (
@@ -40,7 +35,7 @@ export default async function RadioPage() {
       <nav aria-label="Breadcrumb" className="breadcrumb">
         <ol className="flex flex-wrap gap-2 list-none p-0 m-0">
           <li>
-            <Link href="/">Home</Link>
+            <BreadcrumbHome />
           </li>
           <li aria-hidden>›</li>
           <li aria-current="page" className="text-[var(--foreground)]">
@@ -52,17 +47,16 @@ export default async function RadioPage() {
       <header>
         <h1>{scenario.title}</h1>
         <p className="text-base text-[var(--foreground)] max-w-prose">
-          Listen to the dispatch call and answer two classification questions. If you get one wrong,
-          the replay button and full transcript will appear so you can study the cue you missed.
+          Control will radio you. Press the mic and respond as Unit 5 in your own voice — your
+          replies are graded against ABST radio etiquette and reporting standards.
         </p>
       </header>
 
-      <RadioScenario
-        title={scenario.title}
-        audioFile={scenario.audioFile}
-        transcript={scenario.transcript}
-        narrative={content.narrative}
-        questions={content.questions}
+      <RadioDispatchScenario
+        scene={content.scene}
+        facts={content.facts ?? {}}
+        stages={scenario.stages as ScenarioStage[]}
+        stageAudio={content.stageAudio ?? {}}
       />
     </div>
   );
