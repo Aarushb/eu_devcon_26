@@ -1,0 +1,18 @@
+# Copy this file to .env and fill in your real values.
+# Do NOT commit real credentials to source control.
+
+# AWS credentials (required if not using IAM role / shared config)
+AWS_ACCESS_KEY_ID=your_access_key_id_here
+AWS_SECRET_ACCESS_KEY=your_secret_access_key_here
+AWS_SESSION_TOKEN=your_session_token_here
+AWS_BEDROCK_API=api
+
+# AWS region (e.g. us-east-1, eu-west-1)
+AWS_DEFAULT_REGION=us-east-1
+
+# Optional Polly settings
+AWS_POLLY_VOICE_ID=Joanna
+AWS_POLLY_OUTPUT_FORMAT=mp3
+
+# Example text to synthesize (optional)
+AWS_POLLY_TEXT="Hello from AWS Polly — this is a quick test."
