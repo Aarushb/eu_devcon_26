@@ -9,7 +9,6 @@ type Question = {
   options: string[];
   correctAnswer: string;
   explanationEn: string;
-  languageNote: string | null;
 };
 
 export function QuestionCard({
@@ -102,12 +101,6 @@ export function QuestionCard({
               : `Not quite — the correct answer is "${question.correctAnswer}".`}
           </strong>
           <p className="m-0 text-sm text-[var(--foreground)]">{question.explanationEn}</p>
-          {question.languageNote ? (
-            <div className="mt-3 alert alert-info" role="note">
-              <strong className="alert-title">Language coaching</strong>
-              <p className="m-0 text-sm">{question.languageNote}</p>
-            </div>
-          ) : null}
           <button type="button" onClick={reset} className="btn-default mt-3">
             Try again
           </button>

@@ -14,7 +14,7 @@ const geistMono = Geist_Mono({ variable: "--font-geist-mono", subsets: ["latin"]
 export const metadata: Metadata = {
   title: "GuardReady — ABST Exam Prep",
   description:
-    "GuardReady helps Alberta security guard students master the Alberta Basic Security Training exam, with language scaffolding for ESL learners.",
+    "GuardReady helps Alberta security guard students master the Alberta Basic Security Training exam.",
 };
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {

@@ -14,7 +14,6 @@ export type ScenarioFeedback = {
   summary: string;
   strengths: string[];
   improvements: string[];
-  esl_coaching: { phrase: string; suggested: string; why: string }[];
 };
 
 export type ReportFeedback = {
@@ -34,7 +33,6 @@ export type ReportFeedback = {
     category: "completeness" | "language_objectivity" | "legal_accuracy" | "professional_clarity";
     comment: string;
   }[];
-  esl_coaching: { phrase: string; suggested: string; why: string }[];
   summary: string;
 };
 

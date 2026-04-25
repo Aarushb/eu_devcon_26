@@ -3,13 +3,13 @@ import { readFileSync, existsSync } from "node:fs";
 import { join } from "node:path";
 import { db } from "../lib/db/client";
 import { modules, questions, scenarios, type ModuleTerm, type ScenarioStage } from "../lib/db/schema";
-import { MODULE_TITLES, PLACEHOLDER_HI } from "../lib/modules";
+import { MODULE_TITLES } from "../lib/modules";
 
 const ROOT = process.cwd();
 const CONTENT_DIR = join(ROOT, "content");
 
 type SeedJson = {
-  modules?: { number: number; description_en: string; description_hi?: string; terms?: ModuleTerm[] }[];
+  modules?: { number: number; description_en: string; terms?: ModuleTerm[] }[];
   questions?: {
     module: number | string;
     type?: "mcq" | "tf";
@@ -17,7 +17,6 @@ type SeedJson = {
     options: string[];
     correct_answer: string;
     explanation_en: string;
-    language_note?: string;
   }[];
   scenarios?: {
     slug: string;
@@ -46,7 +45,7 @@ function loadQuestionsTxt(): SeedJson["questions"] | null {
     .map((line) => {
       const parts = line.split("|").map((s) => s.trim());
       if (parts.length < 5) return null;
-      const [body, optsRaw, correct, expl, moduleRaw, languageNote] = parts;
+      const [body, optsRaw, correct, expl, moduleRaw] = parts;
       const options = optsRaw.split("~").map((s) => s.trim());
       const isTf = options.length === 2 && options.every((o) => /^(true|false)$/i.test(o));
       const moduleNum = parseModuleNumber(moduleRaw);
@@ -58,7 +57,6 @@ function loadQuestionsTxt(): SeedJson["questions"] | null {
         options,
         correct_answer: correct,
         explanation_en: expl,
-        language_note: languageNote || undefined,
       } as NonNullable<SeedJson["questions"]>[number];
     })
     .filter((q): q is NonNullable<SeedJson["questions"]>[number] => q !== null);
@@ -93,7 +91,6 @@ async function main(): Promise<void> {
           descriptionEn:
             override?.description_en ??
             `[Placeholder] Module ${number}: ${title}. Add real concept text via content/seed.json.`,
-          descriptionHi: override?.description_hi ?? PLACEHOLDER_HI,
           terms: override?.terms ?? [],
         };
       }),
@@ -114,7 +111,6 @@ async function main(): Promise<void> {
       options: ["Option A", "Option B", "Option C", "Option D"],
       correctAnswer: "Option A",
       explanationEn: "This is a placeholder explanation. Add real ABST content.",
-      languageNote: null,
       orderIndex: 0,
     }));
     await db.insert(questions).values(placeholders);
@@ -139,7 +135,6 @@ async function main(): Promise<void> {
           options: q.options,
           correctAnswer: q.correct_answer,
           explanationEn: q.explanation_en,
-          languageNote: q.language_note ?? null,
           orderIndex: i,
         })),
       );

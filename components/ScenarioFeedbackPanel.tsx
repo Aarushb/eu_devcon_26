@@ -43,18 +43,6 @@ export function ScenarioFeedbackPanel({ feedback }: { feedback: ScenarioFeedback
         </div>
       ) : null}
 
-      {feedback.esl_coaching.length > 0 ? (
-        <aside className="mt-3 alert alert-info">
-          <strong className="alert-title">Language coaching</strong>
-          <ul className="space-y-1 list-disc pl-5 m-0 text-sm">
-            {feedback.esl_coaching.map((c, i) => (
-              <li key={i}>
-                &ldquo;{c.phrase}&rdquo; → <strong>{c.suggested}</strong>. {c.why}
-              </li>
-            ))}
-          </ul>
-        </aside>
-      ) : null}
     </section>
   );
 }

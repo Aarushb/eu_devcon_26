@@ -10,9 +10,8 @@ Drop your seed content here before running `npm run db:seed`.
     {
       "number": 1,
       "description_en": "Module concept text in English…",
-      "description_hi": "वैकल्पिक हिंदी अनुवाद…",
       "terms": [
-        { "term": "Trespass", "definition_en": "Entering property without permission.", "definition_hi": "अनधिकार प्रवेश।" }
+        { "term": "Trespass", "definition_en": "Entering property without permission." }
       ]
     }
   ],
@@ -23,8 +22,7 @@ Drop your seed content here before running `npm run db:seed`.
       "body": "What is the time limit to file a public complaint?",
       "options": ["30 days", "60 days", "90 days", "120 days"],
       "correct_answer": "90 days",
-      "explanation_en": "Public complaints must be filed within 90 days of the incident.",
-      "language_note": "Optional plain-English coaching note."
+      "explanation_en": "Public complaints must be filed within 90 days of the incident."
     }
   ],
   "scenarios": [
@@ -38,11 +36,7 @@ Drop your seed content here before running `npm run db:seed`.
 One question per line:
 
 ```
-question | opt1~opt2~opt3~opt4 | correct_answer | explanation | Module N: Title | optional language note
+question | opt1~opt2~opt3~opt4 | correct_answer | explanation | Module N: Title
 ```
 
 For True/False questions, use `True~False` as the options.
-
-## Hindi translations
-
-`description_hi` is optional — leave it blank and run `scripts/translate-hindi.js` later to auto-populate it via Amazon Translate.

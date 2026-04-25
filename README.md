@@ -1,12 +1,11 @@
 # GuardReady
 
-ABST exam prep for Alberta security guard students, with built-in language scaffolding for ESL learners. Built for the AWS DevCon hackathon (Edmonton Unlimited).
+ABST exam prep for Alberta security guard students. Built for the AWS DevCon hackathon (Edmonton Unlimited).
 
 Helps students master the 7 ABST modules, practice radio dispatch comprehension, respond to witness scenarios, and write legally defensible incident reports — graded the way an examiner would grade them.
 
 ## What's distinctive
 
-- **Language scaffolding**: dual-pane EN+HI in modules 1–2 → on-demand tooltips in 3–4 → English-only in 5–7. Visualised by the "English Fluency Progress" bar.
 - **AI-graded scenarios** (Amazon Bedrock, Claude Haiku 4.5): structured-JSON rubric output, branching escalation when responses are insufficient.
 - **Voice → text** witness response via Amazon Transcribe (S3 upload → async job → "We heard:" confirmation).
 - **Printable incident report** with inline rubric annotations.
@@ -14,11 +13,11 @@ Helps students master the 7 ABST modules, practice radio dispatch comprehension,
 
 ## Stack
 
-Next.js 16.2 (App Router, Turbopack) · React 19.2 · Tailwind v4 · Drizzle ORM · PostgreSQL 16 · AWS SDK v3 (Bedrock / Transcribe / Translate / S3).
+Next.js 16.2 (App Router, Turbopack) · React 19.2 · Tailwind v4 · Drizzle ORM · PostgreSQL 16 · AWS SDK v3 (Bedrock / Transcribe / S3).
 
 ## Quick start
 
-Prereqs: Node 20+ (run `nvm use` to match `.nvmrc`), Docker Desktop running (the engine must be up before `db:up`), AWS creds with Bedrock + Transcribe + Translate + S3 access.
+Prereqs: Node 20+ (run `nvm use` to match `.nvmrc`), Docker Desktop running (the engine must be up before `db:up`), AWS creds with Bedrock + Transcribe + S3 access.
 
 The Postgres container maps host port **55432** → container 5432, so it won't collide with a native Postgres install on 5432. Update your `DATABASE_URL` if you change this.
 
@@ -57,8 +56,6 @@ npm run db:reset    # destroys the volume, re-pushes schema, re-seeds
 ## Offline AWS pipelines
 
 ```bash
-npm run translate:hindi      # Translate → scripts/output/hindi.json
-npm run seed:translations    # idempotent: pushes hindi.json into modules
 npm run audio:generate       # prints Polly CLI commands (does NOT call Polly)
 ```
 

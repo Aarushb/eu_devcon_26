@@ -10,7 +10,6 @@ type Q = {
   options: string[];
   correctAnswer: string;
   explanationEn: string;
-  languageNote: string | null;
 };
 
 export function ModuleQuestionList({

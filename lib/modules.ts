@@ -9,13 +9,3 @@ export const MODULE_TITLES: Record<number, string> = {
   6: "Response Procedures for Security Professionals",
   7: "Health and Safety for Security Professionals",
 };
-
-export type ScaffoldMode = "dual-pane" | "tooltip" | "english-only";
-
-export function scaffoldModeFor(moduleNumber: number): ScaffoldMode {
-  if (moduleNumber <= 2) return "dual-pane";
-  if (moduleNumber <= 4) return "tooltip";
-  return "english-only";
-}
-
-export const PLACEHOLDER_HI = "[Hindi translation pending setup]";

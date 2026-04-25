@@ -8,14 +8,14 @@ For humans and AI agents working on this codebase. Read this first.
 
 ## Mission
 
-Help Alberta security guard students pass the ABST exam, with built-in language scaffolding for ESL learners. Built in 24h for the AWS DevCon hackathon (Edmonton Unlimited).
+Help Alberta security guard students pass the ABST exam. Built in 24h for the AWS DevCon hackathon (Edmonton Unlimited).
 
 ## Stack
 
 - **Next.js 16.2** (App Router, Turbopack) + **React 19.2** + **TypeScript**
 - **Tailwind v4** — CSS-first; theme tokens live in `app/globals.css` under `@theme inline`. There is no `tailwind.config.ts`.
 - **Drizzle ORM 0.45** + **PostgreSQL 16** (Docker locally, RDS in prod)
-- **AWS SDK v3** — Bedrock (Claude Haiku 4.5), Transcribe, Translate, S3
+- **AWS SDK v3** — Bedrock (Claude Haiku 4.5), Transcribe, S3
 - Cookie-based session in middleware (`proxy.ts` — Next 16 renamed `middleware.ts` → `proxy.ts`); no auth
 
 ## Commands
@@ -36,8 +36,6 @@ npm start              # production server (after build)
 Offline AWS pipelines (run after `.env.local` has real creds):
 
 ```bash
-npm run translate:hindi      # writes scripts/output/hindi.json via Translate
-npm run seed:translations    # idempotent: pushes hindi.json into modules
 npm run audio:generate       # prints Polly CLI commands (does NOT call Polly)
 ```
 
@@ -45,22 +43,22 @@ npm run audio:generate       # prints Polly CLI commands (does NOT call Polly)
 
 ```
 app/
-  page.tsx               landing + language picker + dashboard
+  page.tsx               dashboard
   modules/[n]/           module learning (concept + 10 questions)
   scenarios/radio/       Scenario A — radio dispatch + classification MCQs
   scenarios/witness/     Scenario B — witness incident + AI-graded response (voice or text)
   report/                incident report editor with autosave + AI rubric grading
   report/[id]/summary/   printable final artifact
-  api/                   route handlers (session, progress, evaluate/*, transcribe)
+  api/                   route handlers (progress, evaluate/*, transcribe)
 components/              pure UI, semantic + accessible
 lib/
   db/                    schema + client
   prompts/               server-only system prompts for Bedrock
   bedrock.ts             evaluateScenarioResponse, evaluateReport
   transcribe.ts          S3 upload → StartTranscriptionJob → poll → fetch
-  session.ts             cookie helpers, fluency math
-  modules.ts             canonical module titles + scaffold mode mapping
-scripts/                 seed.ts (TS) + translate-hindi.js + seed-translations.js + generate-audio.js
+  session.ts             cookie helpers + progress persistence
+  modules.ts             canonical module titles
+scripts/                 seed.ts (TS) + generate-audio.js
 content/                 hand-curated seed content (seed.json or questions.txt — see content/README.md)
 public/static/           audio/video/images for scenarios — placeholders if missing
 proxy.ts                 cookie middleware (Next 16 renamed `middleware.ts` → `proxy.ts`; export must be named `proxy`)
@@ -73,7 +71,6 @@ proxy.ts                 cookie middleware (Next 16 renamed `middleware.ts` → 
 - **Bedrock returns JSON, UI parses fields.** Never render freeform model output.
 - **Cookies are set in `proxy.ts`**, not in pages. Server components can't `cookies().set()` in Next 16.
 - **A11y is per-component, not a polish phase.** Every interactive control: `<label>`, focus-visible ring, `aria-live` where state changes, keyboard operable.
-- **Hindi support is scoped.** Only `modules.description_en` is translated. Questions, AI feedback, navigation stay in English.
 - **Voice flow:** `VoiceRecorder` → `POST /api/transcribe` (raw audio body, MIME via `content-type` header) → S3 upload → `StartTranscriptionJob` → poll up to 90s → render in a "We heard:" block and copy into the textarea for editing.
 
 ## Bedrock model ID gotcha
@@ -84,7 +81,6 @@ Claude Haiku 4.5 is **inference-profile only** in us-west-2. Use `us.anthropic.c
 
 - `.env.local` (gitignored — has real AWS creds)
 - `refs/` (the official PDF + hackathon brief)
-- `scripts/output/*` (Translate output)
 - `node_modules/`, `.next/`, `next-env.d.ts`
 
 ## Editing checklist

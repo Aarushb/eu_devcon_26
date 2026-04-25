@@ -3,9 +3,7 @@ import { notFound } from "next/navigation";
 import { asc, eq } from "drizzle-orm";
 import { db } from "@/lib/db/client";
 import { modules, questions } from "@/lib/db/schema";
-import { scaffoldModeFor } from "@/lib/modules";
 import { ConceptRenderer } from "@/components/ConceptRenderer";
-import { LanguageProgressBar } from "@/components/LanguageProgressBar";
 import { ModuleQuestionList } from "./QuestionList";
 
 export const dynamic = "force-dynamic";
@@ -23,8 +21,6 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
     .from(questions)
     .where(eq(questions.moduleId, moduleRow.id))
     .orderBy(asc(questions.orderIndex));
-
-  const mode = scaffoldModeFor(number);
 
   return (
     <div className="space-y-6">
@@ -48,12 +44,8 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
         <h1>Module {number}: {moduleRow.title}</h1>
       </header>
 
-      <LanguageProgressBar activeModule={number} />
-
       <ConceptRenderer
-        mode={mode}
         english={moduleRow.descriptionEn}
-        hindi={moduleRow.descriptionHi}
         terms={moduleRow.terms ?? []}
       />
 
@@ -80,7 +72,6 @@ export default async function ModulePage({ params }: { params: Promise<{ n: stri
               options: q.options,
               correctAnswer: q.correctAnswer,
               explanationEn: q.explanationEn,
-              languageNote: q.languageNote,
             }))}
           />
         )}

@@ -2,18 +2,14 @@ import Link from "next/link";
 import { db } from "@/lib/db/client";
 import { modules } from "@/lib/db/schema";
 import { asc } from "drizzle-orm";
-import { getOrCreateSession, fluencyPercent } from "@/lib/session";
-import { LanguagePicker } from "@/components/LanguagePicker";
-import { LanguageProgressBar } from "@/components/LanguageProgressBar";
+import { getOrCreateSession } from "@/lib/session";
 import { ProgressRing } from "@/components/ProgressRing";
-import { scaffoldModeFor } from "@/lib/modules";
 
 export const dynamic = "force-dynamic";
 
 export default async function HomePage() {
   const session = await getOrCreateSession();
   const moduleRows = await db.select().from(modules).orderBy(asc(modules.number));
-  const fluency = fluencyPercent(session.moduleProgress);
 
   const completedCount = moduleRows.filter(
     (m) => session.moduleProgress?.[String(m.number)]?.completed,
@@ -101,16 +97,10 @@ export default async function HomePage() {
         </div>
       </section>
 
-      <div className="grid lg:grid-cols-[2fr_1fr] gap-4 items-stretch">
-        <LanguageProgressBar />
-        <LanguagePicker initialLanguage={session.language as "en" | "hi"} />
-      </div>
-
       <section id="modules" aria-labelledby="modules-heading">
         <h2 id="modules-heading">Training modules</h2>
         <ul className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4 list-none p-0">
           {moduleRows.map((m) => {
-            const mode = scaffoldModeFor(m.number);
             const progress = session.moduleProgress?.[String(m.number)];
             return (
               <li key={m.id}>
@@ -121,11 +111,7 @@ export default async function HomePage() {
                   <h3 className="!text-base !mt-0 leading-snug text-[var(--link)] underline">
                     Module {m.number}: {m.title}
                   </h3>
-                  <p className="mt-2 text-sm text-[var(--foreground)]">
-                    {mode === "dual-pane" && "Dual-pane English + Hindi"}
-                    {mode === "tooltip" && "Tooltips on legal terms"}
-                    {mode === "english-only" && "English only"}
-                  </p>
+                  <p className="mt-2 text-sm text-[var(--foreground)]">Study the core concepts and answer practice questions.</p>
                   {progress ? (
                     <p className="mt-2 text-sm font-bold">
                       {progress.completed
@@ -171,9 +157,6 @@ export default async function HomePage() {
       </section>
 
       <div className="flex flex-wrap items-center justify-between gap-3 pt-6 border-t border-[var(--border)]">
-        <p className="text-sm text-[var(--muted-text)]">
-          Current English fluency support: <strong>{fluency}%</strong>
-        </p>
         <dl className="text-sm text-[var(--muted-text)] flex gap-2 m-0">
           <dt className="font-bold">Date modified:</dt>
           <dd className="m-0">

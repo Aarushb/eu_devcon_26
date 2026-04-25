@@ -6,14 +6,12 @@ export const modules = pgTable("modules", {
   number: integer("number").notNull().unique(),
   title: text("title").notNull(),
   descriptionEn: text("description_en").notNull(),
-  descriptionHi: text("description_hi"),
   terms: jsonb("terms").$type<ModuleTerm[]>().default(sql`'[]'::jsonb`),
 });
 
 export type ModuleTerm = {
   term: string;
   definition_en: string;
-  definition_hi?: string;
 };
 
 export const questions = pgTable(
@@ -26,7 +24,6 @@ export const questions = pgTable(
     options: jsonb("options").$type<string[]>().notNull(),
     correctAnswer: text("correct_answer").notNull(),
     explanationEn: text("explanation_en").notNull(),
-    languageNote: text("language_note"),
     orderIndex: integer("order_index").notNull().default(0),
   },
   (t) => [index("questions_module_idx").on(t.moduleId)],
@@ -54,7 +51,6 @@ export type ScenarioStage = {
 
 export const sessions = pgTable("sessions", {
   id: uuid("id").primaryKey().defaultRandom(),
-  language: text("language").notNull().default("en"),
   moduleProgress: jsonb("module_progress").$type<Record<string, ModuleProgress>>().notNull().default(sql`'{}'::jsonb`),
   createdAt: timestamp("created_at", { withTimezone: true }).notNull().defaultNow(),
 });

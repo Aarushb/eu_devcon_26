@@ -35,11 +35,6 @@ export async function getSession(): Promise<SessionRow | null> {
   return row ?? null;
 }
 
-export async function setSessionLanguage(language: "en" | "hi"): Promise<void> {
-  const session = await getOrCreateSession();
-  await db.update(sessions).set({ language }).where(eq(sessions.id, session.id));
-}
-
 export async function updateModuleProgress(
   moduleNumber: number,
   patch: Partial<ModuleProgress>,
@@ -53,9 +48,4 @@ export async function updateModuleProgress(
     [key]: { ...base, ...patch },
   };
   await db.update(sessions).set({ moduleProgress: next }).where(eq(sessions.id, session.id));
-}
-
-export function fluencyPercent(progress: Record<string, ModuleProgress> | undefined): number {
-  const completed = Object.values(progress ?? {}).filter((p) => p.completed).length;
-  return Math.round((completed / 7) * 100);
 }

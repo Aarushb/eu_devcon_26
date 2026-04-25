@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server";
-import { updateModuleProgress, getOrCreateSession, fluencyPercent } from "@/lib/session";
+import { updateModuleProgress, getOrCreateSession } from "@/lib/session";
 
 export async function POST(req: Request) {
   const body = (await req.json()) as {
@@ -20,6 +20,5 @@ export async function POST(req: Request) {
   return NextResponse.json({
     ok: true,
     moduleProgress: session.moduleProgress,
-    fluencyPercent: fluencyPercent(session.moduleProgress),
   });
 }

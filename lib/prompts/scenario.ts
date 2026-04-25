@@ -11,10 +11,7 @@ Return JSON ONLY matching this schema (no prose outside the JSON):
   "professional_tone": boolean,
   "summary": string,          // 1-2 sentences
   "strengths": string[],      // 0-3 short bullets
-  "improvements": string[],   // 0-3 short bullets, actionable
-  "esl_coaching": [           // 0-2 entries; only when phrasing suggests non-native English
-    { "phrase": string, "suggested": string, "why": string }
-  ]
+  "improvements": string[]    // 0-3 short bullets, actionable
 }
 
 "sufficient" means the candidate met the bar for this stage. If false, the next stage will be triggered.`;
