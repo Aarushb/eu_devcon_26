@@ -1,0 +1,11 @@
+# One-shot migration/seed image for ECS run-task.
+# Carries dev deps + source so we can run drizzle-kit push and tsx scripts/seed.ts.
+FROM node:20-alpine
+WORKDIR /app
+COPY package.json package-lock.json ./
+RUN npm ci
+COPY drizzle.config.ts tsconfig.json ./
+COPY lib ./lib
+COPY scripts ./scripts
+COPY content ./content
+CMD ["sh","-c","npm run db:push && npm run db:seed"]
