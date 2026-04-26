@@ -1,6 +1,8 @@
 # GuardReady
 
-ABST exam prep for Alberta security guard students. Built for the AWS DevCon hackathon (Edmonton Unlimited).
+**🏆 1st place — AWS DevCon Hackathon (Edmonton Unlimited, 2026).**
+
+ABST exam prep for Alberta security guard students.
 
 Helps students master the 7 ABST modules, practice radio dispatch comprehension, respond to witness scenarios, and write legally defensible incident reports — graded the way an examiner would grade them.
 

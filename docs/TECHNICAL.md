@@ -6,7 +6,7 @@ A practical reference so anyone on the team can walk a judge or developer throug
 
 ## 1. The product in one paragraph
 
-GuardReady is an exam prep tool for Alberta Basic Security Training (ABST) students, built in 24 hours for the AWS DevCon hackathon. It teaches the seven ABST modules, drills students on radio dispatch and witness scenarios that real guards encounter, has them write a legally defensible incident report, and grades open-ended work the way an examiner would. Its differentiator is **AI-graded performance** (not just multiple-choice) plus an **ESL accessibility layer**: any student can select any word on the site to get a plain-English explanation and an AI-generated illustration.
+GuardReady is an exam prep tool for Alberta Basic Security Training (ABST) students, built in 24 hours and **awarded 1st place at the AWS DevCon hackathon (Edmonton Unlimited, 2026)**. It teaches the seven ABST modules, drills students on radio dispatch and witness scenarios that real guards encounter, has them write a legally defensible incident report, and grades open-ended work the way an examiner would. Its differentiator is **AI-graded performance** (not just multiple-choice) plus an **ESL accessibility layer**: any student can select any word on the site to get a plain-English explanation and an AI-generated illustration.
 
 ---
 

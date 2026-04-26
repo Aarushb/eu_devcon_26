@@ -125,8 +125,8 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
               <div>
                 <h2 className="!text-base font-bold !mb-2 text-white border-0 p-0">About this site</h2>
                 <p className="text-white">
-                  Built for AWS DevCon at Edmonton Unlimited. Helps Alberta security guard
-                  students prepare for the ABST exam.
+                  1st place at AWS DevCon (Edmonton Unlimited, 2026). Helps Alberta
+                  security guard students prepare for the ABST exam.
                 </p>
               </div>
             </div>
